@@ -1,0 +1,85 @@
+---
+interface Props {
+  learned?: string;
+  next?: string;
+}
+
+const { learned, next } = Astro.props;
+---
+
+{(learned || next) && (
+  <section class="panels" aria-label="Lessons and next steps">
+    {learned && (
+      <div class="panel light">
+        <h2 class="label mono">What I learned</h2>
+        <div class="text" set:html={learned} />
+      </div>
+    )}
+    {next && (
+      <div class="panel dark">
+        <h2 class="label mono">What's next</h2>
+        <div class="text" set:html={next} />
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+    border: var(--border);
+    border-radius: var(--radius-panel);
+  }
+
+  .light {
+    background: var(--white);
+  }
+
+  .dark {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .label {
+    font-size: var(--label-size);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .light .label {
+    color: var(--ink-muted);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .text :global(ul),
+  .text :global(ol) {
+    padding-left: 1.2em;
+  }
+
+  @media (max-width: 759px) {
+    .panel {
+      padding: 24px;
+    }
+
+    .text {
+      font-size: 18px;
+    }
+  }
+</style>

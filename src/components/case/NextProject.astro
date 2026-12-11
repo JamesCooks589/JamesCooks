@@ -1,0 +1,106 @@
+---
+import { formatOrder, projectHref, type Project } from "../../lib/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const d = project.data;
+// The arrow stays glued to the last word, so count it there when sizing the title to fit.
+const words = d.title.split(/\s+/);
+const lastWord = words.pop() ?? "";
+const leading = words.join(" ");
+const longestWord = Math.max(...words.map((w) => w.length), lastWord.length + 2);
+---
+
+<a class="band" href={projectHref(project)}>
+  <span class="inner">
+    <span class="left">
+      <span class="label mono">Next on the desk · {formatOrder(d.order)}</span>
+      <span class="title" style={`--longest: ${longestWord}`}>
+        {leading && `${leading} `}
+        <span class="nowrap">
+          {lastWord}&nbsp;<span aria-hidden="true">→</span>
+        </span>
+      </span>
+    </span>
+    <span class="pitch">{d.pitch}</span>
+  </span>
+</a>
+
+<style>
+  .band {
+    display: block;
+    margin-top: 96px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .band:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -6px;
+  }
+
+  .inner {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding: 56px var(--page-pad);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 auto;
+    container-type: inline-size;
+  }
+
+  .label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .title {
+    font-size: min(clamp(48px, 9vw, 120px), calc(100cqi * 1.72 / var(--longest)));
+    line-height: 0.85;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .pitch {
+    font-size: 18px;
+    font-weight: 500;
+    max-width: 320px;
+  }
+
+  @media (hover: hover) {
+    .band:hover .title {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 8px;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .band {
+      margin-top: 56px;
+    }
+
+    .inner {
+      padding-block: 40px;
+    }
+  }
+</style>

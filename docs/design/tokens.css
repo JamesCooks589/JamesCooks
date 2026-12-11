@@ -16,7 +16,7 @@
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
   --hero-size: clamp(42px, 10.3vw, 148px);   /* homepage h1 (42px floor so it fits 360px screens), line-height .86, tracking -0.05em, weight 800 */
-  --case-title-size: clamp(80px, 11vw, 156px);
+  --case-title-size: clamp(48px, 11vw, 156px); /* also capped so the longest word fits its column */
   --h2-size: clamp(40px, 4vw, 56px);         /* section titles, line-height .95, tracking -0.04em, weight 800 */
   --card-title-size: 34px;                   /* sticker card name, tracking -0.035em */
   --body-size: 21px;                         /* long-form paragraphs, line-height 1.55, weight 500 */

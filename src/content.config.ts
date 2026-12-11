@@ -18,11 +18,13 @@ const projects = defineCollection({
   loader: glob({ pattern: "*.md", base: "./content/projects" }),
   schema: z.object({
     title: z.string(),
+    accent: z.string().optional(), // part of the title shown in blue on the case study, e.g. "Mind"
     order: z.number().int().positive(), // shown as 01, 02 … and sorts the drawer
     category: z.enum(CATEGORIES),
     status: z.enum(STATUSES),
     featured: z.boolean().default(false), // featured projects are the default desk
     pitch: z.string(), // one line, used on cards and in the drawer
+    summary: z.string().optional(), // longer line for the case-study hero; falls back to pitch
     stack: z.array(z.string()).default([]),
     role: z.string().optional(), // "Solo build: design, model and front end"
     format: z.string().optional(), // free text for the facts row

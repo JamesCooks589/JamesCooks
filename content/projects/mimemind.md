@@ -1,14 +1,17 @@
 ---
 title: MimeMind
+accent: Mind
 order: 2
 category: ML
 status: wip
 featured: true
 pitch: Play charades against a webcam model I trained myself, in the browser.
+summary: Charades against your webcam. A model I trained myself watches you move and guesses what you're acting out, live, in the browser.
 stack: ["TensorFlow.js", "kNN", "1D CNN", "GRU"]
 role: "Solo build: design, model and front end"
 format: "3–10 prompts a match, about 30 seconds a round"
-links: {}
+links:
+  live: https://mimemind.jamescooks.dev
 collaborators:
   - name: "[Friend A]"
     role: "Recorded training rounds"

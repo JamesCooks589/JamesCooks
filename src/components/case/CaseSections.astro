@@ -1,0 +1,235 @@
+---
+import type { Section } from "../../lib/case-study";
+
+interface Props {
+  sections: Section[];
+}
+
+const { sections } = Astro.props;
+
+const STEP_FILLS = ["white", "ink", "blue"] as const;
+const STEP_TILTS = [-2, 1.5, -1, 2];
+---
+
+{sections.map((s) =>
+  s.kind === "prose" ? (
+    <section class="prose-section" aria-labelledby={s.heading ? s.id : undefined}>
+      {s.heading ? <h2 id={s.id}>{s.heading}</h2> : <div />}
+      <div class="prose" set:html={s.html} />
+    </section>
+  ) : (
+    <section class="block" aria-labelledby={s.id}>
+      <h2 id={s.id}>{s.heading}</h2>
+      {s.kind === "steps" ? (
+        <ol class="steps">
+          {s.items.map((item, i) => (
+            <li
+              class:list={["step", STEP_FILLS[i % STEP_FILLS.length]]}
+              style={`--tilt: ${STEP_TILTS[i % STEP_TILTS.length]}deg`}
+            >
+              <span class="step-n mono" aria-hidden="true">
+                {item.n}
+              </span>
+              <span class="step-title">{item.title}</span>
+              {item.html && <span class="step-text" set:html={item.html} />}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <ol class="journey">
+          {s.items.map((item) => (
+            <li class:list={["stage", item.variant]}>
+              <span class="stage-label mono">{item.label}</span>
+              <span class="stage-title">{item.title}</span>
+              {item.html && <span class="stage-text" set:html={item.html} />}
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  ),
+)}
+
+<style>
+  h2 {
+    font-size: var(--h2-size);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .prose-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 48px;
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: var(--body-size);
+    line-height: 1.55;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prose :global(a) {
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Steps: sticker cards in a row */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sticker);
+    rotate: var(--tilt);
+  }
+
+  .white {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .ink {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .blue {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .step-n {
+    font-size: 13px;
+  }
+
+  .step-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .step-text {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  /* Journey: one bordered strip split into stages */
+  .journey {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .stage {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    /* Rules between stages: a negative margin hides the one at each row's end. */
+    border-right: var(--border);
+    margin-right: -2px;
+  }
+
+  .stage-label {
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+
+  .stage-title {
+    font-size: var(--card-title-size);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .stage-text {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .current {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .current .stage-label {
+    color: var(--white);
+  }
+
+  .comparison {
+    background: var(--paper);
+  }
+
+  @media (max-width: 759px) {
+    .prose-section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .prose {
+      font-size: 19px;
+    }
+
+    .block {
+      gap: 24px;
+    }
+
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .step {
+      rotate: none;
+    }
+
+    .stage {
+      flex-basis: 100%;
+      border-right: 0;
+      margin-right: 0;
+      border-bottom: var(--border);
+      margin-bottom: -2px;
+      padding: 22px;
+    }
+  }
+</style>

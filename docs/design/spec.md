@@ -30,11 +30,13 @@ const collaborator = z.object({
 
 const project = z.object({
   title: z.string(),
+  accent: z.string().optional(),        // part of the title shown in blue on the case study ("Mind")
   order: z.number(),                    // shown as 01, 02 … and sorts the drawer
   category: z.enum(["ML", "Tools", "Bots", "Web", "Data"]),
   status: z.enum(["live", "wip", "soon", "idea"]),
   featured: z.boolean().default(false), // featured projects are the default desk
   pitch: z.string(),                    // one line, used on cards and in the drawer
+  summary: z.string().optional(),       // longer case-study hero line; falls back to pitch
   stack: z.array(z.string()).default([]),
   role: z.string().optional(),          // "Solo build: design, model and front end"
   format: z.string().optional(),        // free text for the facts row
@@ -44,7 +46,13 @@ const project = z.object({
 });
 ```
 
-The Markdown body is the case study. Use `##` headings, which the case-study template styles. Shared blocks, such as the "How it works" sticker steps or the "model journey" strip, become MDX components later if needed.
+The Markdown body is the case study, written as plain Markdown (`src/lib/case-study.ts` turns it into the layout):
+
+- Each `##` heading starts a section (heading left, text right).
+- A section that is only an ordered list whose items start with **bold** becomes the sticker **steps**.
+- A section that is only a bullet list whose items start with **bold** becomes the **journey** strip. The last stage is highlighted as current/best; an item whose bold label ends in "for comparison" gets the comparison style.
+- "What I learned" and "What's next" become the two closing panels.
+- `[BRACKETED]` placeholders are highlighted in dev and removed from production builds; a section left empty is dropped, and so are empty facts and stack items.
 
 Adding a project means adding one file. Nothing else should need editing.
 
@@ -55,7 +63,7 @@ Adding a project means adding one file. Nothing else should need editing.
 ### Header
 - `jc.` wordmark (22 px, 800) on the left.
 - Pills on the right: **Work**, **About** (2 px ink outline) and **Say hi** (solid blue, white text). Every pill is at least 44 px tall, and the radius is a full pill.
-- On a case study, the left side becomes **← Back to the desk** (an outline pill) and the wordmark moves to the centre.
+- On a case study, the left side becomes **← Back to the desk** (an outline pill), the wordmark moves to the centre, and only **Say hi** stays on the right (it opens an email, since case studies have no footer).
 
 ### Sticker card (`StickerCard`)
 - 260 px wide on the desk. 20 px padding, `--radius-card`, `--border`, `--shadow-sticker`.
@@ -131,9 +139,9 @@ deskHeight = Math.max(1, Math.ceil(order.length / COLS)) * ROW + 60;
 
 Top to bottom, with `--section-gap` between sections:
 
-1. **Hero:** two columns. On the left, chips (`02`, category, status; the status chip is solid ink), the title at `--case-title-size`, and the pitch at 26 px. On the right, a 340 px ink sticker rotated 4° with a **blue** hard shadow, showing a project-specific illustration. For MimeMind that's a stick-figure pose with blue keypoint dots, plus "Round 2 / 5" and "Guessing…".
+1. **Hero:** two columns. On the left, chips (`02`, category, status label such as "In progress"; the status chip is solid ink), the title at `--case-title-size` (scaled down further so its longest word fits the column; `accent` in blue), and the `summary` (or pitch) at 26 px. On the right, a 340 px ink sticker rotated 4° with a **blue** hard shadow, showing a project-specific illustration. For MimeMind that's a stick-figure pose with blue keypoint dots, plus "Round 2 / 5" and "Guessing…". Projects without their own illustration show their number, big, in `--blue-on-ink`.
 2. **Facts row:** a 2 px ink rule above, then 4 columns: Role · Stack · Format · Links (Play it ↗ in solid ink, Code as an outline).
-3. **Media slot:** `cover`, 16:9, `--radius-panel`, 2 px border. Video autoplays muted on loop if reduced motion is off; otherwise show its poster.
+3. **Media slot** (left out when there's no `cover`): a path under `public/`, 16:9, `--radius-panel`, 2 px border. Video autoplays muted on loop if reduced motion is off; otherwise show its poster.
 4. **Body:** each Markdown `##` section uses a two-column layout (heading left, text right, 21 px / 1.55). Two special blocks:
    - **Steps:** four sticker cards in a row, alternating fills, each rotated between -2° and +2°. Each has a number, a title (28 px) and a short line.
    - **Journey:** a horizontal strip inside one bordered white panel, with segments split by 2 px ink rules. The current or best stage is filled blue. A "for comparison" stage uses the paper background.

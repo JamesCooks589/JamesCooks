@@ -1,0 +1,70 @@
+---
+// Fallback hero illustration for projects without their own: the project number, big.
+interface Props {
+  n: string;
+  category: string;
+  status: string;
+}
+
+const { n, category, status } = Astro.props;
+---
+
+<div class="top mono">
+  <span>
+    {n} · {category}
+  </span>
+  <span>{status}</span>
+</div>
+<div class="screen" aria-hidden="true">
+  <span>{n}</span>
+</div>
+<div class="bottom">
+  <span class="big">Build log</span>
+  <span class="chip mono">{category}</span>
+</div>
+
+<style>
+  .top,
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top {
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .screen {
+    aspect-ratio: 200 / 220;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--white) 8%, var(--ink));
+  }
+
+  .screen span {
+    font-size: 150px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    color: var(--blue-on-ink);
+  }
+
+  .big {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .chip {
+    padding: 4px 10px;
+    border: 1.5px solid var(--white);
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+</style>

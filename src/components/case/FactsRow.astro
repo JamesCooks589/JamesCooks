@@ -1,0 +1,122 @@
+---
+import { placeholderMode, textHtml } from "../../lib/case-study";
+import type { Project } from "../../lib/projects";
+
+interface Props {
+  project: Project;
+}
+
+const d = Astro.props.project.data;
+
+// In production, stack items that are only a placeholder are dropped.
+const stack = d.stack.filter((s) => placeholderMode === "mark" || !/^\[[^\]]+\]$/.test(s.trim()));
+
+const facts = [
+  { label: "Role", html: textHtml(d.role) },
+  { label: "Stack", html: textHtml(stack.join(", ")) },
+  { label: "Format", html: textHtml(d.format) },
+].filter((f): f is { label: string; html: string } => f.html !== null);
+
+const hasLinks = Boolean(d.links.live || d.links.code);
+---
+
+{(facts.length > 0 || hasLinks) && (
+  <dl class="facts">
+    {facts.map((f) => (
+      <div class="fact">
+        <dt>{f.label}</dt>
+        <dd set:html={f.html} />
+      </div>
+    ))}
+    {hasLinks && (
+      <div class="fact">
+        <dt>Links</dt>
+        <dd class="links">
+          {d.links.live && (
+            <a class="pill solid" href={d.links.live}>
+              Play it <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {d.links.code && (
+            <a class="pill outline" href={d.links.code}>
+              Code
+            </a>
+          )}
+        </dd>
+      </div>
+    )}
+  </dl>
+)}
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 24px;
+    border-top: var(--border);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+
+  dd {
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap-min);
+    padding: 0 16px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  .solid {
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .solid:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .outline:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+  }
+
+  @media (max-width: 759px) {
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

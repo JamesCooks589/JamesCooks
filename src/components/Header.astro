@@ -1,4 +1,6 @@
 ---
+import { site } from "../data/site";
+
 interface Props {
   /** "case": "← Back to the desk" on the left and the wordmark centred (spec §3). */
   variant?: "home" | "case";
@@ -18,18 +20,22 @@ const { variant = "home" } = Astro.props;
   </a>
   <nav aria-label="Main">
     <ul class="pills">
+      {variant === "home" && (
+        <>
+          <li>
+            <a class="pill outline" href="/#desk">
+              Work
+            </a>
+          </li>
+          <li>
+            <a class="pill outline" href="/#about">
+              About
+            </a>
+          </li>
+        </>
+      )}
       <li>
-        <a class="pill outline" href="/#desk">
-          Work
-        </a>
-      </li>
-      <li>
-        <a class="pill outline" href="/#about">
-          About
-        </a>
-      </li>
-      <li>
-        <a class="pill solid" href="/#contact">
+        <a class="pill solid" href={variant === "home" ? "#contact" : `mailto:${site.email}`}>
           Say hi
         </a>
       </li>
@@ -53,6 +59,10 @@ const { variant = "home" } = Astro.props;
 
   .case nav {
     justify-self: end;
+  }
+
+  .case .back {
+    justify-self: start;
   }
 
   .wordmark {

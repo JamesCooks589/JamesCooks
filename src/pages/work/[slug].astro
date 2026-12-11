@@ -1,0 +1,69 @@
+---
+import BuiltWith from "../../components/case/BuiltWith.astro";
+import CaseHero from "../../components/case/CaseHero.astro";
+import CaseSections from "../../components/case/CaseSections.astro";
+import ClosingPanels from "../../components/case/ClosingPanels.astro";
+import FactsRow from "../../components/case/FactsRow.astro";
+import MediaSlot from "../../components/case/MediaSlot.astro";
+import NextProject from "../../components/case/NextProject.astro";
+import Header from "../../components/Header.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { buildCaseBody } from "../../lib/case-study";
+import { getProjects, nextProject, type Project } from "../../lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project, next: nextProject(projects, project) },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next?: Project;
+}
+
+const { project, next } = Astro.props;
+const d = project.data;
+const body = buildCaseBody(project.rendered?.html ?? "");
+---
+
+<BaseLayout title={`${d.title} · James Cooks`} description={d.pitch}>
+  <div class="page">
+    <Header variant="case" />
+    <main class="main">
+      <CaseHero project={project} />
+      <FactsRow project={project} />
+      <MediaSlot cover={d.cover} title={d.title} />
+      <CaseSections sections={body.sections} />
+      <BuiltWith collaborators={d.collaborators} />
+      <ClosingPanels learned={body.learned} next={body.next} />
+    </main>
+  </div>
+  {next && <NextProject project={next} />}
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding: 32px var(--page-pad) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+
+  @media (max-width: 759px) {
+    .page {
+      padding-top: 20px;
+      gap: 48px;
+    }
+  }
+</style>

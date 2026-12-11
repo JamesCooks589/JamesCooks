@@ -27,6 +27,25 @@ export function formatOrder(order: number): string {
   return String(order).padStart(2, "0");
 }
 
+const STATUS_LABELS: Record<Project["data"]["status"], string> = {
+  live: "Live",
+  wip: "In progress",
+  soon: "Coming soon",
+  idea: "Idea",
+};
+
+/** "wip" → "In progress" (case-study chip). Cards and the drawer show the short form. */
+export function statusLabel(status: Project["data"]["status"]): string {
+  return STATUS_LABELS[status];
+}
+
+/** The project after this one by order, wrapping round to the first. */
+export function nextProject(projects: Project[], current: Project): Project | undefined {
+  if (projects.length < 2) return undefined;
+  const i = projects.findIndex((p) => p.id === current.id);
+  return projects[(i + 1) % projects.length];
+}
+
 /** The case-study URL for a project. */
 export function projectHref(project: Project): string {
   return `/work/${project.id}`;
@@ -47,9 +66,4 @@ export function toCardProject(project: Project): CardProject {
     pitch: d.pitch,
     collaborators: d.collaborators,
   };
-}
-
-/** Unfilled [BRACKETED] placeholders in a piece of text. Markdown links like [text](url) don't count. */
-export function findPlaceholders(text: string | undefined): string[] {
-  return text?.match(/\[[^\]]+\](?!\()/g) ?? [];
 }

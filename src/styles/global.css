@@ -80,3 +80,12 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Unfilled [BRACKETED] placeholders, highlighted in dev only (removed from production builds). */
+mark.todo {
+  background: var(--blue-tint);
+  color: var(--blue);
+  outline: 1.5px dashed var(--blue);
+  border-radius: 4px;
+  padding: 0 4px;
+}

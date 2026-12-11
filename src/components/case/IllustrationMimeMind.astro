@@ -1,0 +1,88 @@
+---
+// MimeMind hero illustration: a stick-figure pose with blue keypoints (from the approved mockup).
+---
+
+<div class="top mono">
+  <span>Round 2 / 5</span>
+  <span>0:18</span>
+</div>
+<svg
+  class="screen"
+  viewBox="0 0 200 220"
+  role="img"
+  aria-label="Stick figure with pose keypoints, mid-swing"
+>
+  <g class="bones">
+    <path d="M100 70 L100 135"></path>
+    <path d="M100 82 L70 60 L48 34"></path>
+    <path d="M100 82 L132 100 L150 122"></path>
+    <path d="M100 135 L80 175 L74 205"></path>
+    <path d="M100 135 L124 172 L140 200"></path>
+    <path d="M48 34 L30 12"></path>
+  </g>
+  <circle class="head" cx="100" cy="52" r="16"></circle>
+  <g class="points">
+    <circle cx="100" cy="82" r="6"></circle>
+    <circle cx="70" cy="60" r="6"></circle>
+    <circle cx="48" cy="34" r="6"></circle>
+    <circle cx="132" cy="100" r="6"></circle>
+    <circle cx="150" cy="122" r="6"></circle>
+    <circle cx="100" cy="135" r="6"></circle>
+    <circle cx="80" cy="175" r="6"></circle>
+    <circle cx="124" cy="172" r="6"></circle>
+    <circle cx="74" cy="205" r="6"></circle>
+    <circle cx="140" cy="200" r="6"></circle>
+  </g>
+</svg>
+<div class="bottom">
+  <span class="big">Guessing…</span>
+  <span class="chip mono">sports</span>
+</div>
+
+<style>
+  .top,
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top {
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .screen {
+    width: 100%;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--white) 8%, var(--ink));
+  }
+
+  .bones path,
+  .head {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .points circle {
+    fill: var(--blue);
+    stroke: var(--white);
+    stroke-width: 2;
+  }
+
+  .big {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .chip {
+    padding: 4px 10px;
+    border: 1.5px solid var(--white);
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+  }
+</style>

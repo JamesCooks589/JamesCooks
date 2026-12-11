@@ -1,0 +1,45 @@
+---
+// The case-study media slot (spec §5.3). `cover` is a path under public/, e.g. "/media/mimemind.mp4".
+// Video plays muted on loop only when the visitor hasn't asked for reduced motion; otherwise the
+// poster (same path with a .jpg extension) is shown.
+interface Props {
+  cover?: string;
+  title: string;
+}
+
+const { cover, title } = Astro.props;
+const isVideo = cover ? /\.(mp4|webm)$/i.test(cover) : false;
+// Inline (only when there's a video) so pages without one ship no JavaScript.
+const autoplay = `if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[data-autoplay]").forEach((v) => v.play().catch(() => {}));`;
+const poster = cover && isVideo ? cover.replace(/\.(mp4|webm)$/i, ".jpg") : undefined;
+---
+
+{cover && (
+  <figure class="media">
+    {isVideo ? (
+      <video src={cover} poster={poster} muted loop playsinline preload="metadata" data-autoplay>
+        <track kind="captions" />
+      </video>
+    ) : (
+      <img src={cover} alt={`${title} screenshot`} loading="lazy" decoding="async" />
+    )}
+    {isVideo && <script is:inline set:html={autoplay} />}
+  </figure>
+)}
+
+<style>
+  .media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--desk);
+  }
+
+  video,
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
