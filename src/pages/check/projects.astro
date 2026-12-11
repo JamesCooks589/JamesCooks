@@ -1,0 +1,269 @@
+---
+// TEMPORARY (milestone 2): a data check for the projects collection. Delete once the homepage
+// and case studies render from the collection (milestones 3–4).
+import { render } from "astro:content";
+import { CATEGORIES } from "../../content.config";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { findPlaceholders, formatOrder, getProjects, projectHref } from "../../lib/projects";
+
+const projects = await getProjects();
+
+const rows = await Promise.all(
+  projects.map(async (p) => {
+    const { Content } = await render(p);
+    const d = p.data;
+    const placeholders = [
+      d.title,
+      d.pitch,
+      d.role,
+      d.format,
+      ...d.stack,
+      ...d.collaborators.map((c) => c.name),
+      p.body,
+    ].flatMap(findPlaceholders);
+    return { p, d, Content, placeholders };
+  }),
+);
+
+const featuredCount = projects.filter((p) => p.data.featured).length;
+const categoryCounts = CATEGORIES.map((c) => ({
+  label: c,
+  count: projects.filter((p) => p.data.category === c).length,
+}));
+const totalPlaceholders = rows.reduce((n, r) => n + r.placeholders.length, 0);
+---
+
+<BaseLayout title="Projects data check · jamescooks.dev" noindex>
+  <main class="page">
+    <p class="label mono">Temporary · milestone 2</p>
+    <h1>Projects data check</h1>
+
+    <dl class="summary mono">
+      <div>
+        <dt>Projects</dt>
+        <dd>{projects.length}</dd>
+      </div>
+      <div>
+        <dt>Featured</dt>
+        <dd>{featuredCount}</dd>
+      </div>
+      {categoryCounts.map((c) => (
+        <div>
+          <dt>{c.label}</dt>
+          <dd>{c.count}</dd>
+        </div>
+      ))}
+      <div>
+        <dt>Placeholders left</dt>
+        <dd>{totalPlaceholders}</dd>
+      </div>
+    </dl>
+
+    <div class="table-wrap">
+      <table>
+        <thead class="mono">
+          <tr>
+            <th scope="col">No.</th>
+            <th scope="col">Project</th>
+            <th scope="col">Type</th>
+            <th scope="col">Status</th>
+            <th scope="col">Featured</th>
+            <th scope="col">Pitch</th>
+            <th scope="col">Stack</th>
+            <th scope="col">Role</th>
+            <th scope="col">Format</th>
+            <th scope="col">Links</th>
+            <th scope="col">With</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ p, d }) => (
+            <tr>
+              <td class="mono">{formatOrder(d.order)}</td>
+              <th scope="row">
+                {d.title}
+                <span class="slug mono">{projectHref(p)}</span>
+              </th>
+              <td class="mono">{d.category}</td>
+              <td class="mono">{d.status}</td>
+              <td class="mono">{d.featured ? "yes" : "no"}</td>
+              <td>{d.pitch}</td>
+              <td>{d.stack.join(", ") || "—"}</td>
+              <td>{d.role ?? "—"}</td>
+              <td>{d.format ?? "—"}</td>
+              <td class="mono">
+                {d.links.live && <a href={d.links.live}>live</a>}
+                {d.links.code && <a href={d.links.code}>code</a>}
+                {!d.links.live && !d.links.code && "—"}
+              </td>
+              <td>
+                {d.collaborators.length === 0
+                  ? "Solo"
+                  : d.collaborators
+                      .map((c) => `${c.name}${c.role ? ` (${c.role})` : ""}`)
+                      .join("; ")}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Case-study bodies</h2>
+    {rows.map(({ p, d, Content, placeholders }) => (
+      <details>
+        <summary>
+          <span class="mono">{formatOrder(d.order)}</span> {d.title}
+          <span class="mono count">
+            {placeholders.length === 0 ? "complete" : `${placeholders.length} to fill in`}
+          </span>
+        </summary>
+        {placeholders.length > 0 && (
+          <ul class="todo mono" aria-label={`Placeholders in ${p.id}`}>
+            {placeholders.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        )}
+        <div class="body">
+          <Content />
+        </div>
+      </details>
+    ))}
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding: 40px var(--page-pad) 96px;
+    display: grid;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 9vw, 56px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 24px;
+  }
+
+  .label,
+  thead,
+  .slug,
+  .count,
+  dt {
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .summary div {
+    padding: 10px 14px;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  dd {
+    font-size: 28px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+  }
+
+  table {
+    border-collapse: collapse;
+    min-width: 1100px;
+    font-size: 15px;
+  }
+
+  th,
+  td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody th {
+    font-weight: 800;
+  }
+
+  .slug {
+    display: block;
+    text-transform: none;
+    margin-top: 4px;
+  }
+
+  td a {
+    margin-right: 8px;
+  }
+
+  details {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px 20px;
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: 800;
+    min-height: var(--tap-min);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .count {
+    margin-left: auto;
+  }
+
+  .todo {
+    margin: 12px 0;
+    padding: 12px 12px 12px 32px;
+    background: var(--blue-tint);
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .body {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+    padding-top: 12px;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .body :global(h2) {
+    font-size: 24px;
+    margin-top: 12px;
+  }
+
+  .body :global(ol),
+  .body :global(ul) {
+    padding-left: 24px;
+  }
+</style>

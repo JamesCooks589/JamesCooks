@@ -7,11 +7,14 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search results (temporary and internal pages). */
+  noindex?: boolean;
 }
 
 const {
   title = "James Cooks · Side projects",
   description = "James Cooks is a software developer in Pretoria. These are his side projects.",
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -22,6 +25,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#EFEFEC" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
