@@ -1,0 +1,106 @@
+---
+// Milestone 1 placeholder: proves tokens and fonts render. The real homepage arrives in milestone 3.
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <header class="header">
+    <a class="wordmark" href="/">jc.</a>
+  </header>
+
+  <main class="main">
+    <h1 class="hero">
+      Hi, I'm James.<br />
+      I make things<br />
+      that <span class="accent">move.</span>
+    </h1>
+
+    <div class="sticker">
+      <p class="sticker-meta mono"><span>01 · Tools</span><span class="pill">WIP</span></p>
+      <p class="sticker-title">Under construction</p>
+      <p class="sticker-pitch">The desk is being set up. Check back soon.</p>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .header,
+  .main {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+  }
+
+  .header {
+    padding-block: 24px;
+  }
+
+  .wordmark {
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .main {
+    display: grid;
+    gap: 56px;
+    padding-block: 40px 96px;
+  }
+
+  .hero {
+    font-size: var(--hero-size);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+  }
+
+  .accent {
+    color: var(--blue);
+  }
+
+  .sticker {
+    display: grid;
+    gap: 12px;
+    width: min(260px, 100%);
+    padding: 20px;
+    background: var(--ink);
+    color: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sticker);
+    rotate: -3deg;
+  }
+
+  .sticker-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .pill {
+    padding: 2px 8px;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius-pill);
+  }
+
+  .sticker-title {
+    font-size: var(--card-title-size);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .sticker-pitch {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 759px) {
+    .sticker {
+      rotate: 0deg;
+    }
+  }
+</style>

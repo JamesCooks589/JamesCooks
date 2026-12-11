@@ -13,7 +13,7 @@
   --blue-on-ink: #8C93FF;  /* blue used on ink backgrounds (counts, dots) */
 
   /* Type */
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
   --hero-size: clamp(72px, 10.3vw, 148px);   /* homepage h1, line-height .86, tracking -0.05em, weight 800 */
   --case-title-size: clamp(80px, 11vw, 156px);
