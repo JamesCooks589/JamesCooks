@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loader: page reveal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes panel{0%,35%{transform:translateY(0)}55%,88%{transform:translateY(-101%)}88.01%{transform:translateY(101%)}100%{transform:translateY(0)}}
+@keyframes rise{0%,42%{transform:translateY(110%)}60%,98%{transform:translateY(0)}98.01%,100%{transform:translateY(110%)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}}
+.panel{animation:panel 4.6s cubic-bezier(.77,0,.18,1) infinite}
+.rise{display:block;animation:rise 4.6s cubic-bezier(.2,.8,.2,1) infinite}
+.r2{animation-delay:.12s}.r3{animation-delay:.24s}
+.hop{animation:hop .9s ease-in-out infinite}.h2{animation-delay:.15s}.h3{animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.panel{animation:none;transform:translateY(-101%)}.rise{animation:none}.hop{animation:none}}
+</style>
+</helmet>
+<div style="width: 960px; height: 600px; box-sizing: border-box; position: relative; overflow: hidden; background: #EFEFEC; color: #0E0E0E; font-family: 'Bricolage Grotesque', sans-serif">
+<div style="position: absolute; inset: 0; padding: 28px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 20px; font-weight: 800">jc.</span><span style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #2F3BFF; color: #FFFFFF; font-size: 14px; font-weight: 700">Say hi</span></div>
+<h1 style="margin: 0; font-size: 96px; line-height: 0.88; font-weight: 800; letter-spacing: -0.05em">
+<span style="display: block; overflow: hidden; padding-bottom: 4px"><span class="rise">Hi, I'm James.</span></span>
+<span style="display: block; overflow: hidden; padding-bottom: 4px"><span class="rise r2">I make things</span></span>
+<span style="display: block; overflow: hidden; padding-bottom: 4px"><span class="rise r3">that <span style="color: #2F3BFF">move.</span></span></span>
+</h1>
+</div>
+<div class="panel" role="status" aria-label="Loading" style="position: absolute; inset: 0; background: #2F3BFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px">
+<div aria-hidden="true" style="display: flex; gap: 14px">
+<span class="hop" style="width: 44px; height: 56px; border-radius: 10px; background: #FFFFFF; border: 2px solid #0E0E0E; box-shadow: 4px 4px 0 #0E0E0E; transform: rotate(-6deg)"></span>
+<span class="hop h2" style="width: 44px; height: 56px; border-radius: 10px; background: #0E0E0E; border: 2px solid #0E0E0E; box-shadow: 4px 4px 0 #0E0E0E"></span>
+<span class="hop h3" style="width: 44px; height: 56px; border-radius: 10px; background: #FFFFFF; border: 2px solid #0E0E0E; box-shadow: 4px 4px 0 #0E0E0E"></span>
+</div>
+<span style="font-size: 88px; line-height: 0.9; font-weight: 800; letter-spacing: -0.05em">jc.</span>
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em">Loading 20 projects</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

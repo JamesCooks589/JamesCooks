@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loader: sticker stack with badge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes slap{0%{transform:translate(60px,-260px) scale(1.25);opacity:0}12%{transform:translate(0,10px) scale(.97);opacity:1}17%{transform:translate(0,0) scale(1)}80%{transform:translate(0,0) scale(1);opacity:1}92%{transform:translate(420px,-80px) scale(1);opacity:0}100%{transform:translate(420px,-80px);opacity:0}}
+.slap{animation:slap 3.2s cubic-bezier(.2,.8,.2,1) infinite both}
+.d2{animation-delay:.3s}.d3{animation-delay:.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{animation:spin 8s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){.slap,.ring{animation:none}}
+</style>
+</helmet>
+<div style="width: 960px; height: 600px; box-sizing: border-box; position: relative; overflow: hidden; background: #EFEFEC; color: #0E0E0E; font-family: 'Bricolage Grotesque', sans-serif">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 0; height: 0">
+<div style="position: absolute; left: -100px; top: -150px; transform: rotate(-7deg)"><div class="slap" style="width: 200px; height: 250px; box-sizing: border-box; padding: 18px; border-radius: 20px; background: #FFFFFF; border: 2px solid #0E0E0E; box-shadow: 6px 6px 0 #0E0E0E; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase">01 · tools</span><span style="font-size: 30px; line-height: .95; font-weight: 800; letter-spacing: -0.03em">Project Neo</span></div></div>
+<div style="position: absolute; left: -100px; top: -150px; transform: rotate(5deg)"><div class="slap d2" style="width: 200px; height: 250px; box-sizing: border-box; padding: 18px; border-radius: 20px; background: #0E0E0E; color: #FFFFFF; border: 2px solid #0E0E0E; box-shadow: 6px 6px 0 #0E0E0E; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase">02 · ml</span><span style="font-size: 30px; line-height: .95; font-weight: 800; letter-spacing: -0.03em">MimeMind</span></div></div>
+<div style="position: absolute; left: -100px; top: -150px; transform: rotate(-2deg)"><div class="slap d3" style="width: 200px; height: 250px; box-sizing: border-box; padding: 18px; border-radius: 20px; background: #2F3BFF; color: #FFFFFF; border: 2px solid #0E0E0E; box-shadow: 6px 6px 0 #0E0E0E; display: flex; flex-direction: column; justify-content: space-between"><span style="font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase">03 · web</span><span style="font-size: 30px; line-height: .95; font-weight: 800; letter-spacing: -0.03em">StreamSwipe</span></div></div>
+</div>
+<div style="position: absolute; left: 48px; bottom: 32px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em">Setting up the desk</span>
+<span role="status" aria-label="Loading" style="font-size: 120px; line-height: 0.85; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums">{{pct}}<span style="color: #2F3BFF">%</span></span>
+</div>
+<div aria-hidden="true" style="position: absolute; right: 40px; top: 32px; width: 112px; height: 112px; border-radius: 50%; background: #2F3BFF; border: 2px solid #0E0E0E; box-shadow: 4px 4px 0 #0E0E0E; display: flex; align-items: center; justify-content: center">
+<svg class="ring" viewBox="0 0 112 112" width="112" height="112" style="position: absolute; inset: 0"><defs><path id="circs" d="M56 56 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"></path></defs><text fill="#FFFFFF" style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 4px; text-transform: uppercase"><textPath href="#circs">Shipped after hours · jc ·</textPath></text></svg>
+<span style="font-size: 30px; font-weight: 800; letter-spacing: -0.04em; color: #FFFFFF">jc.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 0 }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ t: (this.state.t + 1) % 64 }), 50); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const v = Math.min(100, Math.round(Math.pow(Math.min(1, this.state.t / 52), 0.7) * 100));
+    return { pct: String(v).padStart(3, '0') };
+  }
+}
+</script>
+</body>
+</html>

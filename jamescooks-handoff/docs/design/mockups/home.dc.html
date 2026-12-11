@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sticker desk, editorial colours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#EFEFEC}
+a{color:#0E0E0E}a:hover{color:#2F3BFF}
+.card{transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:760px){.desk{height:auto!important;display:flex;flex-direction:column;gap:16px}.desk .card{position:static!important;width:100%!important;transform:none!important}.drow{grid-template-columns:40px minmax(0,1fr) 90px!important;padding-inline:20px!important}.drow .hide{display:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #EFEFEC; color: #0E0E0E; font-family: 'Bricolage Grotesque', sans-serif">
+<div style="max-width: 1280px; margin: 0 auto; padding: 32px 48px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+
+<header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+<span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em">jc.</span>
+<nav style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="#desk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0E0E0E; text-decoration: none; font-weight: 600">Work</a>
+<a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0E0E0E; text-decoration: none; font-weight: 600">About</a>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #2F3BFF; color: #FFFFFF; text-decoration: none; font-weight: 700">Say hi</a>
+</nav>
+</header>
+
+<section style="position: relative; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 148px; line-height: 0.86; font-weight: 800; letter-spacing: -0.05em">Hi, I'm James.<br>I make things<br>that <span style="color: #2F3BFF">move.</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 22px; line-height: 1.4; font-weight: 500">Software developer in Pretoria. These are my side projects. Shuffle the desk, filter it, or open the drawer for everything.</p>
+<div aria-hidden="true" style="position: absolute; right: 24px; top: 250px; width: 190px; height: 190px; border-radius: 50%; background: #2F3BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(12deg); font-family: 'DM Mono', monospace; font-size: 14px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.06em; padding: 24px; box-sizing: border-box">Shipped<br>after hours<br>since [YEAR]</div>
+</section>
+
+<section id="desk" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em">The desk</h2>
+<button onClick="{{shuffle}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: none; background: #0E0E0E; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
+Shuffle
+</button>
+</div>
+<div role="group" aria-label="Filter projects" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{chips}}" as="chip" hint-placeholder-count="6">
+<button onClick="{{chip.pick}}" aria-pressed="{{chip.on}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0E0E0E; background: {{chip.bg}}; color: {{chip.fg}}; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{chip.label}}<span style="font-family: 'DM Mono', monospace; font-size: 12px; opacity: 0.75">{{chip.count}}</span></button>
+</sc-for>
+</div>
+<div class="desk" style="position: relative; height: {{deskH}}; border-radius: 28px; background: #E2E2DE; box-shadow: inset 0 0 0 2px #0E0E0E; transition: height .5s cubic-bezier(.2,.8,.2,1)">
+<sc-for list="{{cards}}" as="item" hint-placeholder-count="6">
+<a href="{{item.href}}" class="card" style="position: absolute; left: {{item.x}}; top: {{item.y}}; transform: rotate({{item.r}}); width: 260px; box-sizing: border-box; padding: 20px; border-radius: 22px; background: {{item.bg}}; color: {{item.fg}}; border: 2px solid #0E0E0E; box-shadow: 6px 6px 0 #0E0E0E; text-decoration: none; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em"><span>{{item.n}} · {{item.cat}}</span><span style="padding: 4px 10px; border-radius: 999px; border: 1.5px solid currentColor">{{item.status}}</span></div>
+<span style="font-size: 34px; line-height: 0.95; font-weight: 800; letter-spacing: -0.035em">{{item.name}}</span>
+<span style="font-size: 16px; line-height: 1.4; font-weight: 500">{{item.line}}</span>
+<sc-if value="{{item.hasCollab}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px"><span style="display: inline-flex"><sc-for list="{{item.collab}}" as="c" hint-placeholder-count="2"><span title="{{c.name}}" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid #0E0E0E; background: {{c.bg}}; color: {{c.fg}}; margin-left: {{c.ml}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500">{{c.ini}}</span></sc-for></span><span style="font-family: 'DM Mono', monospace; font-size: 12px">with {{item.withText}}</span></div>
+</sc-if>
+<span style="font-family: 'DM Mono', monospace; font-size: 13px">Read the build log →</span>
+</a>
+</sc-for>
+</div>
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; color: #4A4A4A">{{deskNote}}</p>
+</section>
+
+<section id="drawer" style="display: flex; flex-direction: column; border-radius: 28px; border: 2px solid #0E0E0E; background: #FFFFFF; overflow: hidden">
+<button onClick="{{toggleDrawer}}" aria-expanded="{{drawerOpen}}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 88px; padding: 0 32px; border: none; background: #0E0E0E; color: #FFFFFF; font-family: inherit; cursor: pointer; text-align: left">
+<span style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em">The drawer <span style="color: #8C93FF">({{total}})</span></span>
+<span style="font-family: 'DM Mono', monospace; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em">{{drawerLabel}}</span>
+</button>
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ true }}">
+<div class="drow" style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.3fr) 110px 150px 100px; gap: 20px; padding: 14px 32px; font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #4A4A4A; border-bottom: 2px solid #0E0E0E">
+<span>No.</span><span>Project</span><span class="hide">What it is</span><span>Type</span><span class="hide">With</span><span class="hide">Status</span>
+</div>
+<sc-for list="{{all}}" as="row" hint-placeholder-count="20">
+<a href="{{row.href}}" class="drow" style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.3fr) 110px 150px 100px; gap: 20px; align-items: center; padding: 16px 32px; text-decoration: none; color: #0E0E0E; background: {{row.bg}}; border-top: 1px solid #D4D4CF">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px">{{row.n}}</span>
+<span style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em">{{row.name}}</span>
+<span class="hide" style="font-size: 16px; line-height: 1.4; color: #3A3A3A">{{row.line}}</span>
+<span><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #0E0E0E; font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase">{{row.cat}}</span></span>
+<span class="hide" style="display: flex; align-items: center; gap: 8px"><sc-if value="{{row.hasCollab}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex"><sc-for list="{{row.collab}}" as="c" hint-placeholder-count="2"><span title="{{c.name}}" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid #0E0E0E; background: {{c.bg}}; color: {{c.fg}}; margin-left: {{c.ml}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500">{{c.ini}}</span></sc-for></span><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #3A3A3A">{{row.collabCount}}</span></sc-if><sc-if value="{{row.solo}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #4A4A4A">Solo</span></sc-if></span>
+<span class="hide" style="font-family: 'DM Mono', monospace; font-size: 13px; text-transform: uppercase">{{row.status}}</span>
+</a>
+</sc-for>
+</sc-if>
+</section>
+
+<section id="about" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start">
+<h2 style="margin: 0; font-size: 64px; line-height: 0.95; font-weight: 800; letter-spacing: -0.04em; min-width: 260px">Day job under NDA. Side projects in the open.</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 500; min-width: 260px">I like projects that are a bit ridiculous on the surface and properly engineered underneath: a charades model trained in the browser, a Discord bot with real uptime, a Twitch app with a full CI/CD pipeline. [ONE LINE ABOUT WHAT YOU WANT NEXT]</p>
+</section>
+
+<footer id="contact" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding: 40px; border-radius: 28px; background: #2F3BFF; color: #FFFFFF">
+<p style="margin: 0; font-size: 72px; line-height: 0.9; font-weight: 800; letter-spacing: -0.04em">Got a weird idea?</p>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; font-family: 'DM Mono', monospace; font-size: 15px">
+<a href="#" style="color: #FFFFFF">[YOUR EMAIL]</a>
+<span style="display: flex; gap: 20px"><a href="#" style="color: #FFFFFF">GitHub</a><a href="#" style="color: #FFFFFF">LinkedIn</a><a href="#" style="color: #FFFFFF">CV</a></span>
+</div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filter: 'featured', seed: 1, drawerOpen: true }; }
+  rnd(n) { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+  renderVals() {
+    const real = [
+      { name: 'Project Neo', cat: 'Tools', status: 'wip', featured: true, line: 'An API tester where requests chain together as flows, like Postman Flows.' },
+      { name: 'MimeMind', cat: 'ML', status: 'wip', featured: true, href: 'CaseStudy.dc.html', line: 'Play charades against a webcam model I trained myself, in the browser.', collab: [{ name: '[Friend A]', role: 'Recorded training rounds' }, { name: '[Friend B]', role: 'Recorded training rounds' }] },
+      { name: 'StreamSwipe', cat: 'Web', status: 'soon', featured: true, line: 'Swipe right on Twitch streamers to find new channels.' },
+      { name: 'Skin Tracker', cat: 'Bots', status: 'live', featured: true, line: 'Logs my friends’ daily Valorant store skins and wishlists.' },
+      { name: 'Bluebell', cat: 'Web', status: 'wip', featured: true, line: 'Bookings, quotes and calendar sync for a beauty business.' },
+      { name: '[Space project]', cat: 'Data', status: 'idea', featured: true, line: 'Live satellite and space data, made tangible.' }
+    ];
+    const extraCats = ['ML', 'Tools', 'Web', 'Data', 'Bots', 'ML', 'Tools', 'Web', 'Data', 'ML', 'Tools', 'Web', 'Data', 'Bots'];
+    const extraCollab = { 1: [{ name: '[Friend C]' }, { name: '[Friend D]' }, { name: '[Friend E]' }], 4: [{ name: '[Friend A]' }], 7: [{ name: '[Friend F]' }] };
+    const extra = extraCats.map((cat, i) => ({ name: '[Project ' + String(i + 7).padStart(2, '0') + ']', cat, status: 'tbd', featured: false, line: '[One-line pitch]', collab: extraCollab[i] || [] }));
+    const avFill = [['#2F3BFF', '#FFFFFF'], ['#FFFFFF', '#0E0E0E'], ['#0E0E0E', '#FFFFFF']];
+    const ini = (n) => n.replace(/[\[\]]/g, '').split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase();
+    const withCollab = (p) => {
+      const list = p.collab || [];
+      const names = list.map((c) => c.name);
+      const withText = names.length === 1 ? names[0] : names.length === 2 ? names[0] + ' and ' + names[1] : names.length > 2 ? names[0] + ' +' + (names.length - 1) : '';
+      return { ...p, href: p.href || '#', hasCollab: list.length > 0, solo: list.length === 0, withText, collabCount: list.length ? String(list.length) : '', collab: list.map((c, k) => ({ ...c, ini: ini(c.name), bg: avFill[k % 3][0], fg: avFill[k % 3][1], ml: k ? '-8px' : '0' })) };
+    };
+    const all = real.concat(extra).map((p, i) => withCollab({ ...p, n: String(i + 1).padStart(2, '0') }));
+    const f = this.state.filter, seed = this.state.seed, MAX = 8;
+    const cats = ['ML', 'Tools', 'Bots', 'Web', 'Data'];
+    const chipDefs = [{ id: 'featured', label: 'Featured', count: all.filter((p) => p.featured).length }].concat(cats.map((c) => ({ id: c, label: c, count: all.filter((p) => p.cat === c).length })));
+    const chips = chipDefs.map((c) => ({ ...c, on: c.id === f ? 'true' : 'false', bg: c.id === f ? '#0E0E0E' : 'transparent', fg: c.id === f ? '#FFFFFF' : '#0E0E0E', pick: () => this.setState({ filter: c.id }) }));
+    const pool = all.filter((p) => (f === 'featured' ? p.featured : p.cat === f));
+    const shown = pool.slice(0, MAX);
+    const order = shown.map((p, i) => ({ p, k: this.rnd(seed * 31 + i) })).sort((a, b) => a.k - b.k).map((o) => o.p);
+    const fills = [['#FFFFFF', '#0E0E0E'], ['#0E0E0E', '#FFFFFF'], ['#2F3BFF', '#FFFFFF']];
+    const COLS = 4, ROW = 330;
+    const cards = order.map((p, i) => {
+      const col = i % COLS, row = Math.floor(i / COLS), j = seed * 97 + i * 7;
+      const fill = fills[(i + seed) % 3];
+      return { ...p, bg: fill[0], fg: fill[1], x: (col * 25 + 0.5 + this.rnd(j) * 2.5).toFixed(1) + '%', y: Math.round(36 + row * ROW + this.rnd(j + 1) * 28) + 'px', r: (this.rnd(j + 2) * 12 - 6).toFixed(1) + 'deg' };
+    });
+    const rows = Math.max(1, Math.ceil(cards.length / COLS));
+    const hidden = pool.length - shown.length;
+    const deskNote = hidden > 0 ? hidden + ' more in this category are in the drawer below.' : (f === 'featured' ? 'Hand-picked. Everything else lives in the drawer.' : 'Showing all ' + pool.length + ' in ' + f + '.');
+    const open = this.state.drawerOpen;
+    return {
+      chips, cards, deskNote, total: all.length,
+      deskH: (rows * ROW + 60) + 'px',
+      all: all.map((p) => ({ ...p, bg: (f === 'featured' ? p.featured : p.cat === f) ? '#EEF0FF' : '#FFFFFF' })),
+      drawerOpen: open, drawerLabel: open ? 'Close ↑' : 'Open ↓',
+      toggleDrawer: () => this.setState({ drawerOpen: !open }),
+      shuffle: () => this.setState({ seed: seed + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

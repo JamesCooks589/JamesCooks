@@ -1,0 +1,43 @@
+/* jamescooks.dev design tokens, taken from the approved mockups (design D). */
+:root {
+  /* Colour */
+  --paper: #EFEFEC;        /* page background */
+  --desk: #E2E2DE;         /* desk surface, skeleton base */
+  --line: #D4D4CF;         /* hairlines between drawer rows */
+  --white: #FFFFFF;        /* white stickers, drawer surface */
+  --ink: #0E0E0E;          /* text, borders, hard shadows, black stickers */
+  --ink-soft: #3A3A3A;     /* secondary text */
+  --ink-muted: #4A4A4A;    /* labels, captions */
+  --blue: #2F3BFF;         /* the one accent: CTAs, badge, highlights, blue stickers */
+  --blue-tint: #EEF0FF;    /* highlighted drawer rows */
+  --blue-on-ink: #8C93FF;  /* blue used on ink backgrounds (counts, dots) */
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --hero-size: clamp(72px, 10.3vw, 148px);   /* homepage h1, line-height .86, tracking -0.05em, weight 800 */
+  --case-title-size: clamp(80px, 11vw, 156px);
+  --h2-size: clamp(40px, 4vw, 56px);         /* section titles, line-height .95, tracking -0.04em, weight 800 */
+  --card-title-size: 34px;                   /* sticker card name, tracking -0.035em */
+  --body-size: 21px;                         /* long-form paragraphs, line-height 1.55, weight 500 */
+  --label-size: 12px;                        /* mono, uppercase, tracking 0.05em */
+
+  /* Shape */
+  --radius-card: 22px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+  --border: 2px solid var(--ink);
+  --shadow-sticker: 6px 6px 0 var(--ink);    /* hard offset shadow, no blur, ever */
+  --shadow-sticker-sm: 4px 4px 0 var(--ink);
+
+  /* Layout */
+  --page-max: 1280px;
+  --page-pad: 48px;          /* 20px on mobile */
+  --section-gap: 88px;       /* case study; 40px on the homepage */
+  --tap-min: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .18, 1);
+  --dur-card: 500ms;         /* desk shuffle and filter moves */
+}
