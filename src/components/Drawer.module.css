@@ -1,0 +1,157 @@
+.drawer {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 0 32px;
+  background: var(--ink);
+  color: var(--white);
+  cursor: pointer;
+  list-style: none;
+}
+
+.toggle::-webkit-details-marker {
+  display: none;
+}
+
+.toggle:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--blue-on-ink);
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.count {
+  color: var(--blue-on-ink);
+}
+
+.action {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.closeLabel,
+.drawer[open] .openLabel {
+  display: none;
+}
+
+.drawer[open] .closeLabel {
+  display: inline;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.3fr) 110px 150px 100px;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 32px;
+}
+
+.header {
+  padding-block: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  border-bottom: var(--border);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li + li .link {
+  border-top: 1px solid var(--line);
+}
+
+.link {
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--white);
+}
+
+.link:focus-visible {
+  outline-offset: -4px;
+}
+
+.on {
+  background: var(--blue-tint);
+}
+
+.n,
+.status {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.pitch {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .link:hover .name {
+    color: var(--blue);
+  }
+}
+
+@media (max-width: 759px) {
+  .toggle {
+    min-height: 72px;
+    padding: 0 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .row {
+    grid-template-columns: 40px minmax(0, 1fr) 90px;
+    gap: 12px;
+    padding-inline: 20px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+
+  .wideOnly {
+    display: none;
+  }
+}

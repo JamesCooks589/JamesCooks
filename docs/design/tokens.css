@@ -15,7 +15,7 @@
   /* Type */
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
-  --hero-size: clamp(72px, 10.3vw, 148px);   /* homepage h1, line-height .86, tracking -0.05em, weight 800 */
+  --hero-size: clamp(42px, 10.3vw, 148px);   /* homepage h1 (42px floor so it fits 360px screens), line-height .86, tracking -0.05em, weight 800 */
   --case-title-size: clamp(80px, 11vw, 156px);
   --h2-size: clamp(40px, 4vw, 56px);         /* section titles, line-height .95, tracking -0.04em, weight 800 */
   --card-title-size: 34px;                   /* sticker card name, tracking -0.035em */

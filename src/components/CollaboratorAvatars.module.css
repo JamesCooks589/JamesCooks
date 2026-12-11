@@ -1,0 +1,52 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack {
+  display: inline-flex;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  flex: none;
+}
+
+.avatar + .avatar {
+  margin-left: -8px;
+}
+
+.blue {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.label,
+.solo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.solo {
+  color: var(--ink-muted);
+}

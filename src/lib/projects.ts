@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import type { CardProject } from "./desk";
 
 export type Project = CollectionEntry<"projects">;
 
@@ -29,6 +30,23 @@ export function formatOrder(order: number): string {
 /** The case-study URL for a project. */
 export function projectHref(project: Project): string {
   return `/work/${project.id}`;
+}
+
+/** The plain-data version of a project used by cards and the drawer (safe to pass to islands). */
+export function toCardProject(project: Project): CardProject {
+  const d = project.data;
+  return {
+    id: project.id,
+    href: projectHref(project),
+    n: formatOrder(d.order),
+    order: d.order,
+    title: d.title,
+    category: d.category,
+    status: d.status,
+    featured: d.featured,
+    pitch: d.pitch,
+    collaborators: d.collaborators,
+  };
 }
 
 /** Unfilled [BRACKETED] placeholders in a piece of text. Markdown links like [text](url) don't count. */

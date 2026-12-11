@@ -1,0 +1,73 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  container-type: inline-size;
+  scroll-margin-top: 24px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.heading {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.surface {
+  position: relative;
+  height: var(--h-mid);
+  border-radius: var(--radius-panel);
+  background: var(--desk);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.card {
+  /* Cap left so a card never hangs past the desk's right edge. */
+  --card-w: min(260px, calc(33.333% - 12px));
+  position: absolute;
+  left: min(var(--x-mid), calc(100% - var(--card-w) - 14px));
+  top: var(--y-mid);
+  width: var(--card-w);
+  rotate: var(--r);
+}
+
+@container (min-width: 1000px) {
+  .surface {
+    height: var(--h-wide);
+  }
+
+  .card {
+    --card-w: 260px;
+    left: min(var(--x-wide), calc(100% - var(--card-w) - 14px));
+    top: var(--y-wide);
+  }
+}
+
+.note {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 759px) {
+  .surface {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .card {
+    position: static;
+    width: 100%;
+    rotate: none;
+  }
+}

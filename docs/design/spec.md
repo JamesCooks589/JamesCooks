@@ -81,7 +81,7 @@ Adding a project means adding one file. Nothing else should need editing.
 ### Hero
 - h1 across three lines: "Hi, I'm James. / I make things / that **move.**", with "move." in blue. Size `--hero-size`, line-height .86, tracking -0.05em.
 - Intro paragraph, max 560 px wide, 22 px: "Software developer in Pretoria. These are my side projects. Shuffle the desk, filter it, or open the drawer for everything."
-- A round blue sticker (190 px, rotated 12°, hard shadow) at the bottom right of the hero, reading "Shipped / after hours / since [YEAR]" in mono. Hide it below 760 px.
+- A round blue sticker (190 px, rotated 12°, no border or shadow, as in the mockup) at the bottom right of the hero, reading "Shipped / after hours / since 2018" in mono. Hide it below 760 px.
 
 ### Desk (`Desk` island)
 - Heading "The desk", with a **Shuffle** button on the right (solid ink pill, shuffle icon).
@@ -120,10 +120,10 @@ deskHeight = Math.max(1, Math.ceil(order.length / COLS)) * ROW + 60;
 - Opening and closing animates height with Motion; for reduced motion it changes instantly.
 
 ### About
-- Two columns. On the left, the h2 "Day job under NDA. Side projects in the open." On the right, a 21 px paragraph ending with [ONE LINE ABOUT WHAT YOU WANT NEXT].
+- Two columns. On the left, the h2 "Hey, this is where my side projects live." On the right, a 21 px paragraph ending with "Next, I'm after a full-stack role building AI and data products." Keep the tone casual; don't lean on the day-job NDA.
 
 ### Footer
-- An ink panel (`--radius-panel`) with 40 px padding. "Got a weird idea?" in 72 px, coloured paper. On the right, links in mono: [YOUR EMAIL], GitHub, LinkedIn, CV.
+- A blue panel (`--radius-panel`, as in the mockup) with 40 px padding. "Got a weird idea?" in 72 px, white. On the right, links in mono: email, GitHub, LinkedIn, CV (the CV link appears once the `/cv` page exists). Contact details live in `src/data/site.ts`.
 
 ---
 
@@ -204,7 +204,6 @@ All timings come from the mockups. Every animation is replaced by a static state
 
 ## 10. Open items (James to fill in)
 
-- [YEAR] on the hero sticker, [YOUR EMAIL], GitHub, LinkedIn and CV links.
+- The CV page (`/cv`) and its PDF, planned after milestone 4.
 - Project Neo's stack, the space project's name and pitch, and MimeMind's results, lessons and links.
 - Real names, roles and links for collaborators. The `[Friend A]` entries are placeholders.
-- The about-section line on what he's looking for next.

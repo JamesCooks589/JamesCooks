@@ -1,0 +1,61 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 260px;
+  padding: 20px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sticker);
+  text-decoration: none;
+}
+
+.white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.blue {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status {
+  padding: 4px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-pill);
+}
+
+.title {
+  font-size: var(--card-title-size);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.pitch {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.more {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}

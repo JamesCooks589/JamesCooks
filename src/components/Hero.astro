@@ -1,0 +1,97 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title">
+    <span class="line">Hi, I'm James.</span>
+    <span class="line">I make things</span>
+    <span class="line">
+      that <span class="accent">move.</span>
+    </span>
+  </h1>
+  <p class="intro">
+    Software developer in {site.location}. These are my side projects. Shuffle the desk, filter it,
+    or open the drawer for everything.
+  </p>
+  <div class="sticker" aria-hidden="true">
+    Shipped
+    <br />
+    after hours
+    <br />
+    since {site.codingSince}
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  h1 {
+    font-size: var(--hero-size);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .accent {
+    color: var(--blue);
+  }
+
+  .intro {
+    max-width: 560px;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .sticker {
+    position: absolute;
+    right: 24px;
+    top: 61%;
+    width: 190px;
+    height: 190px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    rotate: 12deg;
+  }
+
+  @media (max-width: 1099px) {
+    .sticker {
+      width: 150px;
+      height: 150px;
+      font-size: 12px;
+      top: auto;
+      bottom: 0;
+      right: 0;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .sticker {
+      display: none;
+    }
+
+    .intro {
+      font-size: 19px;
+    }
+  }
+</style>

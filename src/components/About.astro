@@ -1,0 +1,44 @@
+---
+---
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <h2 id="about-title">Hey, this is where my side projects live.</h2>
+  <p>
+    I like projects that are a bit ridiculous on the surface and properly engineered underneath: a
+    charades model trained in the browser, a Discord bot with real uptime, a Twitch app with a full
+    CI/CD pipeline. Next, I'm after a full-stack role building AI and data products.
+  </p>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+    scroll-margin-top: 24px;
+  }
+
+  h2 {
+    font-size: var(--h2-size);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    font-size: var(--body-size);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 759px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    p {
+      font-size: 19px;
+    }
+  }
+</style>

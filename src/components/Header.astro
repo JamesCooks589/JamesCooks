@@ -1,0 +1,118 @@
+---
+interface Props {
+  /** "case": "← Back to the desk" on the left and the wordmark centred (spec §3). */
+  variant?: "home" | "case";
+}
+
+const { variant = "home" } = Astro.props;
+---
+
+<header class:list={["header", variant]}>
+  {variant === "case" && (
+    <a class="pill outline back" href="/#desk">
+      <span aria-hidden="true">←</span> Back to the desk
+    </a>
+  )}
+  <a class="wordmark" href="/" aria-label="James Cooks, home">
+    jc.
+  </a>
+  <nav aria-label="Main">
+    <ul class="pills">
+      <li>
+        <a class="pill outline" href="/#desk">
+          Work
+        </a>
+      </li>
+      <li>
+        <a class="pill outline" href="/#about">
+          About
+        </a>
+      </li>
+      <li>
+        <a class="pill solid" href="/#contact">
+          Say hi
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .case nav {
+    justify-self: end;
+  }
+
+  .wordmark {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap-min);
+    padding: 0 18px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .solid {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .outline:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .solid:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+  }
+
+  @media (max-width: 759px) {
+    .pill {
+      padding: 0 14px;
+    }
+
+    .case {
+      grid-template-columns: 1fr auto;
+    }
+
+    .case .wordmark {
+      display: none;
+    }
+  }
+</style>
