@@ -48,6 +48,10 @@
   white-space: nowrap;
 }
 
+.panel {
+  overflow: hidden;
+}
+
 .row {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.3fr) 110px 150px 100px;

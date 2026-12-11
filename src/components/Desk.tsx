@@ -1,3 +1,4 @@
+import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { useState, type CSSProperties } from "react";
 import { CATEGORIES } from "../lib/categories";
 import { deskNote, layoutDesk, poolFor, type CardProject, type Filter } from "../lib/desk";
@@ -15,10 +16,27 @@ interface Props {
 const WIDE = { cols: 4, row: 330 };
 const MID = { cols: 3, row: 360 };
 
+const EASE_OUT = [0.2, 0.8, 0.2, 1] as const;
+/** Leaving cards fly up and to the right (250 ms), then the new set slaps down, 40 ms apart. */
+const FLY_OFF = {
+  opacity: 0,
+  x: 120,
+  y: -120,
+  transition: { duration: 0.25, ease: "easeIn" as const },
+};
+const slapIn = (i: number) => ({
+  opacity: [0, 1, 1],
+  x: [60, 0, 0],
+  y: [-260, 10, 0],
+  scale: [1.25, 0.97, 1],
+  transition: { duration: 0.55, times: [0, 0.7, 1], ease: EASE_OUT, delay: 0.25 + i * 0.04 },
+});
+
 /** The desk island: filter chips, Shuffle and the scattered sticker cards (spec §4). */
 export default function Desk({ projects }: Props) {
   const filter = useFilter();
   const [seed, setSeed] = useState(1);
+  const reduceMotion = useReducedMotion();
 
   const chips: Chip[] = [
     { id: "featured", label: "Featured", count: poolFor(projects, "featured").length },
@@ -62,27 +80,40 @@ export default function Desk({ projects }: Props) {
 
       <FilterChips chips={chips} active={filter} onPick={pick} />
 
-      <div className={styles.surface} style={surfaceStyle}>
-        {wide.cards.map((card, i) => {
-          const midCard = mid.cards[i];
-          const cardStyle = {
-            "--x-wide": card.x,
-            "--y-wide": card.y,
-            "--x-mid": midCard?.x ?? card.x,
-            "--y-mid": midCard?.y ?? card.y,
-            "--r": card.rotate,
-          } as CSSProperties;
-          return (
-            <StickerCard
-              key={card.project.id}
-              project={card.project}
-              fill={card.fill}
-              className={styles.card}
-              style={cardStyle}
-            />
-          );
-        })}
-      </div>
+      <LazyMotion features={domAnimation} strict>
+        <div className={styles.surface} style={surfaceStyle}>
+          <AnimatePresence initial={false} mode="popLayout">
+            {wide.cards.map((card, i) => {
+              const midCard = mid.cards[i];
+              const cardStyle = {
+                "--x-wide": card.x,
+                "--y-wide": card.y,
+                "--x-mid": midCard?.x ?? card.x,
+                "--y-mid": midCard?.y ?? card.y,
+                "--r": card.rotate,
+              } as CSSProperties;
+              // Keyed by filter too, so a filter change swaps the whole set (fly off, slap in)
+              // while Shuffle keeps the same cards and lets them glide.
+              return (
+                <m.div
+                  key={`${filter}:${card.project.id}`}
+                  className={styles.card}
+                  style={cardStyle}
+                  initial={reduceMotion ? false : { opacity: 0 }}
+                  animate={reduceMotion ? { opacity: 1 } : slapIn(i)}
+                  exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : FLY_OFF}
+                >
+                  <StickerCard
+                    project={card.project}
+                    fill={card.fill}
+                    className={styles.cardLink}
+                  />
+                </m.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+      </LazyMotion>
 
       <p className={styles.note} aria-live="polite">
         {deskNote(filter, pool.length, wide.hidden)}

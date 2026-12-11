@@ -58,11 +58,37 @@
   top: var(--y-mid);
   width: var(--card-w);
   rotate: var(--r);
-  /* Shuffle moves cards to new spots; milestone 6 adds the fly-off/slap for filter changes. */
+  /* Shuffle glides cards to new spots. Filter changes (fly-off, slap) are animated with Motion. */
   transition:
     left var(--dur-card) var(--ease-out),
     top var(--dur-card) var(--ease-out),
     rotate var(--dur-card) var(--ease-out);
+}
+
+/* The sticker inside the positioned wrapper */
+.cardLink {
+  width: 100%;
+  transition:
+    translate 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+/* Hover (pointer devices): lift 4px, rotate toward 0°, grow the shadow (spec §3). */
+@media (hover: hover) {
+  .card:hover,
+  .card:focus-within {
+    rotate: calc(var(--r) * 0.25);
+    transition:
+      left var(--dur-card) var(--ease-out),
+      top var(--dur-card) var(--ease-out),
+      rotate 200ms var(--ease-out);
+  }
+
+  .card:hover .cardLink,
+  .card:focus-within .cardLink {
+    translate: 0 -4px;
+    box-shadow: 9px 9px 0 var(--ink);
+  }
 }
 
 @container (min-width: 1000px) {
