@@ -16,8 +16,8 @@ const projects = (await getProjects()).map(toCardProject);
     <Header />
     <main class="main">
       <Hero />
-      <Desk projects={projects} />
-      <Drawer projects={projects} />
+      <Desk client:idle projects={projects} />
+      <Drawer client:visible projects={projects} />
       <About />
     </main>
     <Footer />

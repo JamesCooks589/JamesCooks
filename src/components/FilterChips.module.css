@@ -1,0 +1,41 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-min);
+  padding: 0 18px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.on {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+@media (hover: hover) {
+  .chip:not(.on, :disabled):hover {
+    background: var(--white);
+  }
+}

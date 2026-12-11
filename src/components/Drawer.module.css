@@ -5,7 +5,15 @@
   overflow: hidden;
 }
 
+.heading {
+  font: inherit;
+}
+
 .toggle {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font: inherit;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -15,11 +23,6 @@
   background: var(--ink);
   color: var(--white);
   cursor: pointer;
-  list-style: none;
-}
-
-.toggle::-webkit-details-marker {
-  display: none;
 }
 
 .toggle:focus-visible {
@@ -43,15 +46,6 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   white-space: nowrap;
-}
-
-.closeLabel,
-.drawer[open] .openLabel {
-  display: none;
-}
-
-.drawer[open] .closeLabel {
-  display: inline;
 }
 
 .row {

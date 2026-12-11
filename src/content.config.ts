@@ -1,11 +1,9 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { CATEGORIES, STATUSES } from "./lib/categories";
 
 // Schema from docs/design/spec.md §2. Project files live in content/projects/ at the repo root.
-
-export const CATEGORIES = ["ML", "Tools", "Bots", "Web", "Data"] as const;
-export const STATUSES = ["live", "wip", "soon", "idea"] as const;
 
 const collaborator = z.object({
   name: z.string(),
