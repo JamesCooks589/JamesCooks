@@ -4,6 +4,8 @@ export const site = {
   location: "Pretoria",
   /** "Shipped after hours since …" on the hero sticker. */
   codingSince: 2018,
+  /** Text around the rotating jc. badge (loader, later favicon/OG image). */
+  badgeRing: "Shipped after hours · jc ·",
   email: "jamescooks0621@gmail.com",
   github: "https://github.com/JamesCooks589",
   linkedin: "https://www.linkedin.com/in/james-cooks/",

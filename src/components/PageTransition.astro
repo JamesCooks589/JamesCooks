@@ -1,0 +1,189 @@
+---
+// Page transition (spec §7, loader-page-transition.dc.html), driven by Astro view transitions:
+// on leave a blue panel slides up over the page; after the swap it slides off the top and the
+// new page's h1 lines rise out of their masks (.rise-mask/.rise in global.css). The panel is
+// persisted across swaps. The first-visit loader hands off through the same cover → reveal.
+// Under reduced motion none of this runs: pages swap instantly.
+interface Props {
+  projectCount: number;
+}
+
+const { projectCount } = Astro.props;
+---
+
+<div
+  class="pt"
+  data-pt
+  data-count={projectCount}
+  transition:persist="page-transition"
+  aria-hidden="true"
+>
+  <div class="minis">
+    <span class="mini white"></span>
+    <span class="mini ink"></span>
+    <span class="mini white"></span>
+  </div>
+  <span class="mark">jc.</span>
+  <span class="label mono" data-pt-label>
+    Loading {projectCount} projects
+  </span>
+</div>
+
+<script>
+  const EASE_IN_OUT = "cubic-bezier(.77, 0, .18, 1)";
+  const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = () => document.querySelector<HTMLElement>("[data-pt]");
+
+  let current: Animation | undefined;
+  let covered = false;
+
+  async function slide(el: HTMLElement, from: string, to: string, duration: number) {
+    current?.cancel();
+    el.classList.add("on");
+    current = el.animate([{ transform: from }, { transform: to }], {
+      duration,
+      easing: EASE_IN_OUT,
+      fill: "forwards",
+    });
+    await current.finished.catch(() => undefined);
+  }
+
+  async function cover(label?: string) {
+    const el = panel();
+    if (!el) return;
+    const labelEl = el.querySelector("[data-pt-label]");
+    if (label && labelEl) labelEl.textContent = label;
+    covered = true;
+    await slide(el, "translateY(101%)", "translateY(0)", 450);
+  }
+
+  function rise() {
+    const root = document.documentElement;
+    root.classList.remove("rising");
+    void root.offsetWidth; // restart the animation
+    root.classList.add("rising");
+    window.setTimeout(() => root.classList.remove("rising"), 1600);
+  }
+
+  async function reveal() {
+    const el = panel();
+    if (!el || !covered) return;
+    covered = false;
+    window.setTimeout(rise, 250);
+    await slide(el, "translateY(0)", "translateY(-101%)", 900);
+    el.classList.remove("on");
+    current?.cancel();
+  }
+
+  // Leaving a page: cover it while the next one loads.
+  document.addEventListener("astro:before-preparation", (event) => {
+    if (reduce()) return;
+    const count = panel()?.dataset.count ?? "";
+    const label = event.to.pathname.startsWith("/work/")
+      ? "Opening the build log"
+      : `Loading ${count} projects`;
+    const load = event.loader;
+    event.loader = async () => {
+      await Promise.all([cover(label), load()]);
+    };
+  });
+
+  // The new page is in: slide the panel away.
+  document.addEventListener("astro:page-load", () => {
+    void reveal();
+  });
+
+  // First visit: the loader is done, so cover it, remove it and reveal the page.
+  document.addEventListener("jc:loader-done", async () => {
+    const loader = document.querySelector("[data-fvl]");
+    await cover();
+    loader?.remove();
+    document.documentElement.classList.remove("fvl-on");
+    for (const child of document.body.children) child.removeAttribute("inert");
+    await reveal();
+  });
+</script>
+
+<style>
+  .pt {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    background: var(--blue);
+    color: var(--white);
+    transform: translateY(101%);
+    visibility: hidden;
+  }
+
+  .pt:global(.on) {
+    visibility: visible;
+  }
+
+  .minis {
+    display: flex;
+    gap: 14px;
+  }
+
+  .mini {
+    width: 44px;
+    height: 56px;
+    border: var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sticker-sm);
+    animation: pt-hop 0.9s ease-in-out infinite;
+  }
+
+  .mini:nth-child(1) {
+    rotate: -6deg;
+  }
+
+  .mini:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .mini:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .white {
+    background: var(--white);
+  }
+
+  .ink {
+    background: var(--ink);
+  }
+
+  .mark {
+    font-size: 88px;
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  @keyframes pt-hop {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-18px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pt {
+      display: none;
+    }
+  }
+</style>

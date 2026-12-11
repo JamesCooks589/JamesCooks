@@ -81,6 +81,29 @@ button {
   }
 }
 
+/* Headline rise (page transition): each line sits in an overflow mask and rises into place. */
+.rise-mask {
+  display: block;
+  /* Clip vertically only (the rise), so big titles can still overhang sideways as in the
+     mockup. The bottom inset leaves room for descenders under the tight line-height. */
+  clip-path: inset(0 -100vw -0.15em -100vw);
+}
+
+.rise {
+  display: block;
+}
+
+html.rising .rise {
+  animation: jc-rise 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+
+@keyframes jc-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
 /* Unfilled [BRACKETED] placeholders, highlighted in dev only (removed from production builds). */
 mark.todo {
   background: var(--blue-tint);

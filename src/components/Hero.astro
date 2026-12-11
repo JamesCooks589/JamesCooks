@@ -4,10 +4,20 @@ import { site } from "../data/site";
 
 <section class="hero" aria-labelledby="hero-title">
   <h1 id="hero-title">
-    <span class="line">Hi, I'm James.</span>
-    <span class="line">I make things</span>
-    <span class="line">
-      that <span class="accent">move.</span>
+    <span class="rise-mask">
+      <span class="rise" style="--i: 0">
+        Hi, I'm James.
+      </span>
+    </span>
+    <span class="rise-mask">
+      <span class="rise" style="--i: 1">
+        I make things
+      </span>
+    </span>
+    <span class="rise-mask">
+      <span class="rise" style="--i: 2">
+        that <span class="accent">move.</span>
+      </span>
     </span>
   </h1>
   <p class="intro">
@@ -36,10 +46,6 @@ import { site } from "../data/site";
     font-weight: 800;
     line-height: 0.86;
     letter-spacing: -0.05em;
-  }
-
-  .line {
-    display: block;
   }
 
   .accent {

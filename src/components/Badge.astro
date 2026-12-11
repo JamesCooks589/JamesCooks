@@ -1,0 +1,81 @@
+---
+// The jc. badge (spec §3): a blue circle with a ring of mono text rotating once every 8 s.
+// Used in the first-visit loader; the favicon and social image (milestone 7) use a static copy.
+import { site } from "../data/site";
+
+interface Props {
+  size?: number;
+  /** Unique per page, for the SVG text path. */
+  id?: string;
+  spin?: boolean;
+}
+
+const { size = 112, id = "badge", spin = true } = Astro.props;
+const pathId = `${id}-ring`;
+---
+
+<div class="badge" style={`--size: ${size}px`} aria-hidden="true">
+  <svg class:list={["ring", { spin }]} viewBox="0 0 112 112">
+    <defs>
+      <path id={pathId} d="M56 56 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"></path>
+    </defs>
+    <text>
+      <textPath href={`#${pathId}`}>{site.badgeRing}</textPath>
+    </text>
+  </svg>
+  <span class="mark">jc.</span>
+</div>
+
+<style>
+  .badge {
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--blue);
+    border: var(--border);
+    box-shadow: var(--shadow-sticker-sm);
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  text {
+    fill: var(--white);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .spin {
+    animation: badge-spin 8s linear infinite;
+    transform-origin: 50% 50%;
+  }
+
+  .mark {
+    color: var(--white);
+    font-size: calc(var(--size) * 0.27);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  @keyframes badge-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin {
+      animation: none;
+    }
+  }
+</style>

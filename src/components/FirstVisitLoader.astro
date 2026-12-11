@@ -1,0 +1,226 @@
+---
+// First-visit loader (spec §7, loader-first-visit.dc.html). Plain HTML, CSS and a small inline
+// script rather than a React island, so it can cover the very first paint:
+// - BaseLayout's <head> script adds html.fvl-on only on a first visit (localStorage flag), with
+//   JavaScript on and reduced motion off. Without that class the loader never shows.
+// - The counter follows (t / 2.6s)^0.7 until the window loads, then jumps to 100%. It never holds
+//   the page past load beyond the cards' single slap (done by ~0.9s).
+// - It then fires `jc:loader-done`; PageTransition covers it with the blue panel, removes it and
+//   reveals the page.
+import { formatOrder, getProjects } from "../lib/projects";
+import Badge from "./Badge.astro";
+
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const fills = ["white", "ink", "blue"] as const;
+const tilts = [-7, 5, -2];
+---
+
+<div class="fvl" data-fvl role="status" aria-label="Loading">
+  <div class="stack" aria-hidden="true">
+    {featured.map((p, i) => (
+      <div class="tilt" style={`--tilt: ${tilts[i]}deg`}>
+        <div class:list={["card", fills[i]]} style={`--i: ${i}`}>
+          <span class="meta mono">
+            {formatOrder(p.data.order)} · {p.data.category}
+          </span>
+          <span class="name">{p.data.title}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="counter">
+    <span class="label mono">Setting up the desk</span>
+    <span class="pct" aria-hidden="true">
+      <span data-pct>000</span>
+      <span class="sign">%</span>
+    </span>
+  </div>
+
+  <div class="badge-pos">
+    <Badge id="fvl-badge" />
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains("fvl-on")) return;
+    const el = document.querySelector("[data-fvl]");
+    const pctEl = el && el.querySelector("[data-pct]");
+    if (!el || !pctEl) return;
+
+    const MIN_MS = 900; // the cards' single slap has landed by now
+    let loadedAt = 0;
+    let done = false;
+    const show = (v) => (pctEl.textContent = String(v).padStart(3, "0"));
+
+    // Keep the rest of the page out of the tab order while the loader is up.
+    const lock = () => {
+      for (const child of document.body.children) if (child !== el) child.setAttribute("inert", "");
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lock);
+    else lock();
+
+    const tick = (now) => {
+      if (done) return;
+      if (loadedAt && now >= MIN_MS) {
+        done = true;
+        show(100);
+        try {
+          localStorage.setItem("jc:visited", "1");
+        } catch {
+          // storage unavailable (private mode): treat as a return visit
+        }
+        setTimeout(() => document.dispatchEvent(new Event("jc:loader-done")), 150);
+        // Safety net: if the page-transition script never takes over, get out of the way anyway.
+        setTimeout(() => {
+          if (!document.contains(el)) return;
+          el.remove();
+          root.classList.remove("fvl-on");
+          for (const child of document.body.children) child.removeAttribute("inert");
+        }, 3000);
+        return;
+      }
+      show(loadedAt ? 100 : Math.min(99, Math.round(Math.pow(Math.min(1, now / 2600), 0.7) * 100)));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    const onLoad = () => (loadedAt = performance.now());
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+  })();
+</script>
+
+<style>
+  .fvl {
+    display: none;
+  }
+
+  :global(html.fvl-on) .fvl {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .stack {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+  }
+
+  .tilt {
+    position: absolute;
+    left: -100px;
+    top: -125px;
+    rotate: var(--tilt);
+  }
+
+  .card {
+    width: 200px;
+    height: 250px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sticker);
+    animation: fvl-slap 0.55s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 0.15s);
+  }
+
+  .white {
+    background: var(--white);
+  }
+
+  .ink {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .blue {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .meta {
+    font-size: var(--label-size);
+    text-transform: uppercase;
+  }
+
+  .name {
+    font-size: 30px;
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  /* The landing half of the mockup's slap: drop in big, overshoot, settle. */
+  @keyframes fvl-slap {
+    0% {
+      transform: translate(60px, -260px) scale(1.25);
+      opacity: 0;
+    }
+    70% {
+      transform: translate(0, 10px) scale(0.97);
+      opacity: 1;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  .counter {
+    position: absolute;
+    left: var(--page-pad);
+    bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .pct {
+    font-size: clamp(88px, 12vw, 120px);
+    line-height: 0.85;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sign {
+    color: var(--blue);
+  }
+
+  .badge-pos {
+    position: absolute;
+    right: 40px;
+    top: 32px;
+  }
+
+  @media (max-width: 759px) {
+    .stack {
+      top: 40%;
+      scale: 0.8;
+    }
+
+    .badge-pos {
+      right: 20px;
+      top: 20px;
+      scale: 0.75;
+      transform-origin: top right;
+    }
+  }
+</style>

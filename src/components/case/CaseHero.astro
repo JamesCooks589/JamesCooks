@@ -39,9 +39,13 @@ const Illustration = illustrations[project.id];
       <li class="solid">{statusLabel(d.status)}</li>
     </ul>
     <h1 class="title" style={`--longest: ${longestWord}`}>
-      {before}
-      {accent && <span class="accent">{accent}</span>}
-      {after}
+      <span class="rise-mask">
+        <span class="rise">
+          {before}
+          {accent && <span class="accent">{accent}</span>}
+          {after}
+        </span>
+      </span>
     </h1>
     <p class="summary" set:html={summary} />
   </div>

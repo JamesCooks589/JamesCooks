@@ -2,6 +2,10 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
+import { ClientRouter } from "astro:transitions";
+import FirstVisitLoader from "../components/FirstVisitLoader.astro";
+import PageTransition from "../components/PageTransition.astro";
+import { getProjects } from "../lib/projects";
 import "../styles/global.css";
 
 interface Props {
@@ -16,10 +20,12 @@ const {
   description = "James Cooks is a software developer in Pretoria. These are his side projects.",
   noindex = false,
 } = Astro.props;
+
+const projectCount = (await getProjects()).length;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,8 +36,23 @@ const {
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <ClientRouter />
+    <script is:inline>
+      // First visit, JS on, motion allowed: show the first-visit loader before the first paint.
+      try {
+        if (
+          !localStorage.getItem("jc:visited") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          document.documentElement.classList.add("fvl-on");
+      } catch {
+        // storage unavailable (private mode): treat as a return visit
+      }
+    </script>
   </head>
   <body>
+    <FirstVisitLoader />
     <slot />
+    <PageTransition projectCount={projectCount} />
   </body>
 </html>
