@@ -79,8 +79,8 @@ Adding a project means adding one file. Nothing else should need editing.
 
 ### Badge (`Badge`)
 - A blue circle with a 2 px ink border and a hard shadow. White `jc.` in the centre.
-- A ring of DM Mono uppercase text (an SVG `textPath`) reading "Shipped after hours · jc ·", rotating once every 8 s.
-- Used in the first-visit loader (112 px, top-right), as the favicon (a static version) and on the social preview image.
+- A ring of DM Mono uppercase text (an SVG `textPath`) reading "Building stuff since 2018 · jc ·" (`badgeRing` in `src/data/site.ts`), rotating once every 8 s.
+- Used in the hero, in the first-visit loader (112 px, top-right), as the favicon (a static version) and on the social preview image.
 
 ---
 
@@ -89,7 +89,7 @@ Adding a project means adding one file. Nothing else should need editing.
 ### Hero
 - h1 across three lines: "Hi, I'm James. / I make things / that **move.**", with "move." in blue. Size `--hero-size`, line-height .86, tracking -0.05em.
 - Intro paragraph, max 560 px wide, 22 px: "Software developer in Pretoria. These are my side projects. Shuffle the desk, filter it, or open the drawer for everything."
-- A round blue sticker (190 px, rotated 12°, no border or shadow, as in the mockup) at the bottom right of the hero, reading "Shipped / after hours / since 2018" in mono. Hide it below 760 px.
+- The rotating `jc.` badge (§3) at the bottom right of the hero, 190 px (150 px below 1100 px). It replaces the mockup's plain blue sticker. Hide it below 760 px.
 
 ### Desk (`Desk` island)
 - Heading "The desk", with a **Shuffle** button on the right (solid ink pill, shuffle icon).

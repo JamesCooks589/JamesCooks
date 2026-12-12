@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import Badge from "./Badge.astro";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -24,12 +25,8 @@ import { site } from "../data/site";
     Software developer in {site.location}. These are my side projects. Shuffle the desk, filter it,
     or open the drawer for everything.
   </p>
-  <div class="sticker" aria-hidden="true">
-    Building
-    <br />
-    stuff
-    <br />
-    since {site.codingSince}
+  <div class="badge-pos">
+    <Badge id="hero-badge" size="var(--badge-size)" />
   </div>
 </section>
 
@@ -58,33 +55,16 @@ import { site } from "../data/site";
     line-height: 1.4;
   }
 
-  .sticker {
+  .badge-pos {
+    --badge-size: 190px;
     position: absolute;
     right: 24px;
     top: 61%;
-    width: 190px;
-    height: 190px;
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--blue);
-    color: var(--white);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1.4;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    rotate: 12deg;
   }
 
   @media (max-width: 1099px) {
-    .sticker {
-      width: 150px;
-      height: 150px;
-      font-size: 12px;
+    .badge-pos {
+      --badge-size: 150px;
       top: auto;
       bottom: 0;
       right: 0;
@@ -92,7 +72,7 @@ import { site } from "../data/site";
   }
 
   @media (max-width: 759px) {
-    .sticker {
+    .badge-pos {
       display: none;
     }
 
