@@ -70,7 +70,7 @@ const longestWord = Math.max(...words.map((w) => w.length), lastWord.length + 2)
   }
 
   .title {
-    font-size: min(clamp(48px, 9vw, 120px), calc(100cqi * 1.72 / var(--longest)));
+    font-size: min(clamp(48px, 9vw, 120px), calc(100cqi * 1.6 / var(--longest)));
     line-height: 0.85;
     font-weight: 800;
     letter-spacing: -0.05em;
@@ -99,7 +99,11 @@ const longestWord = Math.max(...words.map((w) => w.length), lastWord.length + 2)
       margin-top: 56px;
     }
 
+    /* Stack instead of wrapping: .left is a size container, so its natural width counts as zero
+       and a wrapping row would squash it beside the pitch. */
     .inner {
+      flex-flow: column nowrap;
+      align-items: stretch;
       padding-block: 40px;
     }
   }
