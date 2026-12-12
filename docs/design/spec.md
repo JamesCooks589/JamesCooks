@@ -224,5 +224,5 @@ All timings come from the mockups. Every animation is replaced by a static state
 
 ## 10. Open items (James to fill in)
 
-- The space project's name and pitch.
+- The space project's real name ("Space project" is a stand-in) and a sharper pitch.
 - Real names, roles and links for collaborators. The `[Friend A]` entries are placeholders.

@@ -2,23 +2,18 @@
 title: StreamSwipe
 order: 3
 category: Web
-status: soon
+status: idea
 featured: true
 pitch: Swipe right on Twitch streamers to find new channels.
-stack: ["Twitch API", "Analytics", "CI/CD", "[STACK]"]
-role: "[YOUR ROLE]"
+stack: ["Twitch API"]
 links: {}
 collaborators: []
 ---
 
 ## The idea
 
-Tinder for Twitch streamers: swipe through channels to discover new streamers, with demo profiles seeded from the Twitch API. Built as a full product from start to finish, with analytics and a complete CI/CD pipeline.
+Tinder for Twitch streamers: swipe through channels to discover new streamers. It's still just an idea, so there's no code yet.
 
-## How it works
+## What's next
 
-[ARCHITECTURE]
-
-## What I learned
-
-[LESSONS]
+Build it as a full product from start to finish, with analytics and a complete CI/CD pipeline. Demo profiles would come from the Twitch API.
