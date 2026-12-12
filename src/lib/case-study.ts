@@ -2,10 +2,11 @@
 //
 // Conventions, so project files stay plain Markdown:
 // - Every `##` heading starts a section, laid out heading-left, text-right.
-// - A section that is only an ordered list whose items start with **bold** becomes sticker "steps".
-// - A section that is only a bullet list whose items start with **bold** becomes the "journey"
+// - A section that opens with an ordered list whose items start with **bold** becomes sticker "steps".
+// - A section that opens with a bullet list whose items start with **bold** becomes the "journey"
 //   strip. The last stage is highlighted as the current/best one; an item whose bold label ends
 //   in "for comparison" gets the comparison style.
+// - Text after either kind of list becomes a note underneath it.
 // - "What I learned" and "What's next" are pulled out into the two closing panels.
 //
 // [BRACKETED] placeholders are highlighted in dev and removed in production builds; a section
@@ -34,8 +35,8 @@ export interface JourneyItem {
 
 export type Section =
   | { kind: "prose"; id: string; heading: string; html: string }
-  | { kind: "steps"; id: string; heading: string; items: StepItem[] }
-  | { kind: "journey"; id: string; heading: string; items: JourneyItem[] };
+  | { kind: "steps"; id: string; heading: string; items: StepItem[]; note?: string }
+  | { kind: "journey"; id: string; heading: string; items: JourneyItem[]; note?: string };
 
 export interface CaseBody {
   sections: Section[];
@@ -121,10 +122,12 @@ export function buildCaseBody(
       continue;
     }
 
-    const only = nodes.length === 1 ? nodes[0] : undefined;
-    const items = only && (only.tagName === "OL" || only.tagName === "UL") && boldLedItems(only);
+    const [list, ...rest] = nodes;
+    const items = list && (list.tagName === "OL" || list.tagName === "UL") && boldLedItems(list);
+    const noteHtml = applyPlaceholders(rest.map((n) => n.outerHTML).join("\n"), mode);
+    const note = hasText(noteHtml) ? noteHtml : undefined;
 
-    if (only?.tagName === "OL" && items) {
+    if (list?.tagName === "OL" && items) {
       body.sections.push({
         kind: "steps",
         id,
@@ -134,11 +137,12 @@ export function buildCaseBody(
           title: it.title,
           html: applyPlaceholders(it.rest, mode),
         })),
+        note,
       });
       continue;
     }
 
-    if (only?.tagName === "UL" && items) {
+    if (list?.tagName === "UL" && items) {
       let stage = 0;
       const journey = items.map((it): JourneyItem => {
         const comparison = /,?\s*for comparison$/i.test(it.title);
@@ -151,7 +155,7 @@ export function buildCaseBody(
       });
       const current = journey.findLast((j) => j.variant === "stage");
       if (current) current.variant = "current";
-      body.sections.push({ kind: "journey", id, heading, items: journey });
+      body.sections.push({ kind: "journey", id, heading, items: journey, note });
       continue;
     }
 

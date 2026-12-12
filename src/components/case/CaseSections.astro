@@ -46,6 +46,7 @@ const STEP_TILTS = [-2, 1.5, -1, 2];
           ))}
         </ol>
       )}
+      {s.note && <div class="prose note" set:html={s.note} />}
     </section>
   ),
 )}
@@ -70,6 +71,10 @@ const STEP_TILTS = [-2, 1.5, -1, 2];
     gap: 16px;
     font-size: var(--body-size);
     line-height: 1.55;
+  }
+
+  .note {
+    max-width: 720px;
   }
 
   .prose :global(ul),

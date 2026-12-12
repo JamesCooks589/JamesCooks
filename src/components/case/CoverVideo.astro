@@ -1,0 +1,109 @@
+---
+// A silent, looping cover video with a pause button. It plays only while on screen, and never by
+// itself under reduced motion: the poster (same path, .jpg) shows until the visitor presses play.
+interface Props {
+  src: string;
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+const poster = src.replace(/\.(mp4|webm)$/i, ".jpg");
+---
+
+<cover-video>
+  <video {src} {poster} aria-label={alt} muted loop playsinline preload="none">
+    <track kind="captions" />
+  </video>
+  <button type="button" hidden>
+    Play video
+  </button>
+</cover-video>
+
+<script>
+  class CoverVideo extends HTMLElement {
+    #observer?: IntersectionObserver;
+
+    connectedCallback() {
+      const video = this.querySelector("video");
+      const button = this.querySelector("button");
+      if (!video || !button) return;
+
+      // Whether the visitor wants it playing. Scrolling away pauses it without changing this.
+      let wanted = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let visible = false;
+
+      const update = () => {
+        button.textContent = wanted ? "Pause video" : "Play video";
+        if (wanted && visible) {
+          video.play().catch(() => {
+            // The browser refused to autoplay (data saver, for example): offer the button instead.
+            if (!video.paused || !visible) return;
+            wanted = false;
+            button.textContent = "Play video";
+          });
+        } else {
+          video.pause();
+        }
+      };
+
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        wanted = !wanted;
+        update();
+      });
+
+      this.#observer = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry?.isIntersecting ?? false;
+          update();
+        },
+        { threshold: 0.25 },
+      );
+      this.#observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.#observer?.disconnect();
+    }
+  }
+
+  if (!customElements.get("cover-video")) customElements.define("cover-video", CoverVideo);
+</script>
+
+<style>
+  cover-video {
+    display: block;
+    height: 100%;
+  }
+
+  button {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    min-height: var(--tap-min);
+    padding: 0 18px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+  }
+
+  @media (max-width: 759px) {
+    button {
+      right: 10px;
+      bottom: 10px;
+      padding: 0 14px;
+      font-size: 14px;
+    }
+  }
+</style>

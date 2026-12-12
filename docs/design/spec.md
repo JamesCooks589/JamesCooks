@@ -45,14 +45,15 @@ const project = z.object({
   links: z.object({ live: z.string().url().optional(), code: z.string().url().optional() }).default({}),
   collaborators: z.array(collaborator).default([]),
   cover: z.string().optional(),         // image or video for the case-study media slot
+  coverAlt: z.string().optional(),      // what the cover shows, for screen readers
 });
 ```
 
 The Markdown body is the case study, written as plain Markdown (`src/lib/case-study.ts` turns it into the layout):
 
 - Each `##` heading starts a section (heading left, text right).
-- A section that is only an ordered list whose items start with **bold** becomes the sticker **steps**.
-- A section that is only a bullet list whose items start with **bold** becomes the **journey** strip. The last stage is highlighted as current/best; an item whose bold label ends in "for comparison" gets the comparison style.
+- A section that opens with an ordered list whose items start with **bold** becomes the sticker **steps**.
+- A section that opens with a bullet list whose items start with **bold** becomes the **journey** strip. The last stage is highlighted as current/best; an item whose bold label ends in "for comparison" gets the comparison style. Text after either kind of list becomes a note underneath it.
 - "What I learned" and "What's next" become the two closing panels.
 - `[BRACKETED]` placeholders are highlighted in dev and removed from production builds; a section left empty is dropped, and so are empty facts and stack items.
 
@@ -143,7 +144,7 @@ Top to bottom, with `--section-gap` between sections:
 
 1. **Hero:** two columns. On the left, chips (`02`, category, status label such as "In progress"; the status chip is solid ink), the title at `--case-title-size` (scaled down further so its longest word fits the column; `accent` in blue), and the `summary` (or pitch) at 26 px. On the right, a 340 px ink sticker rotated 4° with a **blue** hard shadow, showing a project-specific illustration. For MimeMind that's a stick-figure pose with blue keypoint dots, plus "Round 2 / 5" and "Guessing…". Projects without their own illustration show their number, big, in `--blue-on-ink`.
 2. **Facts row:** a 2 px ink rule above, then 4 columns: Role · Stack · Format · Links (Play it ↗ in solid ink, Code as an outline).
-3. **Media slot** (left out when there's no `cover`): a path under `public/`, 16:9, `--radius-panel`, 2 px border. Video autoplays muted on loop if reduced motion is off; otherwise show its poster.
+3. **Media slot** (left out when there's no `cover`): a path under `public/`, 16:9, `--radius-panel`, 2 px border. Video plays muted on loop while on screen, with a Pause/Play button; under reduced motion the poster (same path, `.jpg`) shows until Play is pressed. `coverAlt` describes it for screen readers.
 4. **Body:** each Markdown `##` section uses a two-column layout (heading left, text right, 21 px / 1.55). Two special blocks:
    - **Steps:** four sticker cards in a row, alternating fills, each rotated between -2° and +2°. Each has a number, a title (28 px) and a short line.
    - **Journey:** a horizontal strip inside one bordered white panel, with segments split by 2 px ink rules. The current or best stage is filled blue. A "for comparison" stage uses the paper background.
@@ -223,5 +224,5 @@ All timings come from the mockups. Every animation is replaced by a static state
 
 ## 10. Open items (James to fill in)
 
-- Project Neo's stack, the space project's name and pitch, and MimeMind's results, lessons and links.
+- Project Neo's stack, and the space project's name and pitch.
 - Real names, roles and links for collaborators. The `[Friend A]` entries are placeholders.

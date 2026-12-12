@@ -34,6 +34,7 @@ const projects = defineCollection({
       .default({}),
     collaborators: z.array(collaborator).default([]),
     cover: z.string().optional(), // image or video for the case-study media slot
+    coverAlt: z.string().optional(), // what the cover shows, for screen readers
   }),
 });
 
