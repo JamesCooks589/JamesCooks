@@ -5,6 +5,7 @@ import "@fontsource/dm-mono/500.css";
 import { ClientRouter } from "astro:transitions";
 import FirstVisitLoader from "../components/FirstVisitLoader.astro";
 import PageTransition from "../components/PageTransition.astro";
+import { site } from "../data/site";
 import { getProjects } from "../lib/projects";
 import "../styles/global.css";
 
@@ -13,15 +14,36 @@ interface Props {
   description?: string;
   /** Keep the page out of search results (temporary and internal pages). */
   noindex?: boolean;
+  /** The 404 page is served at any URL, so it has no canonical address or preview image of its own. */
+  notFound?: boolean;
 }
 
 const {
   title = "James Cooks · Side projects",
   description = "James Cooks is a software developer in Pretoria. These are his side projects.",
   noindex = false,
+  notFound = false,
 } = Astro.props;
 
 const projectCount = (await getProjects()).length;
+
+// One address per page, without a trailing slash, matching the site's own links.
+const path = notFound ? "/" : Astro.url.pathname.replace(/(\/index)?(\.html)?\/?$/, "") || "/";
+const canonical = new URL(path, Astro.site).href;
+// Preview images are generated per page by src/pages/og/[...slug].png.ts.
+const ogImage = new URL(`/og${path === "/" ? "/home" : path}.png`, Astro.site).href;
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: new URL("/", Astro.site).href,
+  jobTitle: "Software developer",
+  sameAs: [site.github, site.linkedin],
+};
+
+// Vercel Web Analytics (no cookies). Its script only exists on Vercel, so leave it out elsewhere.
+const analytics = Boolean(process.env.VERCEL);
 ---
 
 <!doctype html>
@@ -34,8 +56,24 @@ const projectCount = (await getProjects()).length;
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {!notFound && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {path === "/" && !notFound && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+    )}
+    {analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
     <ClientRouter />
     <script is:inline>
       // First visit, JS on, motion allowed: show the first-visit loader before the first paint.
@@ -51,6 +89,9 @@ const projectCount = (await getProjects()).length;
     </script>
   </head>
   <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <FirstVisitLoader />
     <slot />
     <PageTransition projectCount={projectCount} />

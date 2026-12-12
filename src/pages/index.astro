@@ -14,7 +14,7 @@ const projects = (await getProjects()).map(toCardProject);
 <BaseLayout>
   <div class="page">
     <Header />
-    <main class="main">
+    <main id="main" class="main" tabindex="-1">
       <Hero />
       <Desk client:idle projects={projects} />
       <Drawer client:visible projects={projects} />

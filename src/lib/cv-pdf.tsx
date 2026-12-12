@@ -1,6 +1,5 @@
 // The CV as a PDF, rendered at build time from src/data/cv.ts. Deliberately plainer than the
 // site: one column, standard headings and real text, so recruiter systems can read it.
-import { join } from "node:path";
 import {
   Document,
   Font,
@@ -14,28 +13,25 @@ import {
 import type { ReactNode } from "react";
 import { cv, type Entry } from "../data/cv";
 import { site } from "../data/site";
-
-const fontFile = (pkg: string, file: string) =>
-  join(process.cwd(), "node_modules", "@fontsource", pkg, "files", file);
+import { bricolage, dmMono, token } from "./build-assets";
 
 Font.register({
   family: "Bricolage",
   fonts: ([400, 600, 800] as const).map((fontWeight) => ({
-    src: fontFile("bricolage-grotesque", `bricolage-grotesque-latin-${fontWeight}-normal.woff`),
+    src: bricolage(fontWeight),
     fontWeight,
   })),
 });
 Font.register({
   family: "DM Mono",
-  src: fontFile("dm-mono", "dm-mono-latin-400-normal.woff"),
+  src: dmMono,
 });
 // Never hyphenate: split words confuse text extraction.
 Font.registerHyphenationCallback((word) => [word]);
 
-// PDFs can't read CSS variables; these mirror --ink, --ink-muted and --blue in tokens.css.
-const INK = "#0E0E0E";
-const MUTED = "#4A4A4A";
-const BLUE = "#2F3BFF";
+const INK = token("--ink");
+const MUTED = token("--ink-muted");
+const BLUE = token("--blue");
 
 const s = StyleSheet.create({
   page: {

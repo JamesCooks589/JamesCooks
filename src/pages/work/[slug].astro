@@ -9,7 +9,7 @@ import NextProject from "../../components/case/NextProject.astro";
 import Header from "../../components/Header.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { buildCaseBody } from "../../lib/case-study";
-import { getProjects, nextProject, type Project } from "../../lib/projects";
+import { getProjects, nextProject, plainTitle, type Project } from "../../lib/projects";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -29,10 +29,10 @@ const d = project.data;
 const body = buildCaseBody(project.rendered?.html ?? "");
 ---
 
-<BaseLayout title={`${d.title} · James Cooks`} description={d.pitch}>
+<BaseLayout title={`${plainTitle(d.title)} · James Cooks`} description={d.pitch}>
   <div class="page">
     <Header variant="case" />
-    <main class="main">
+    <main id="main" class="main" tabindex="-1">
       <CaseHero project={project} />
       <FactsRow project={project} />
       <MediaSlot cover={d.cover} title={d.title} />

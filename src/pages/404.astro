@@ -1,0 +1,131 @@
+---
+// "Lost card" (spec §1): a lone tilted sticker on an empty desk.
+import Header from "../components/Header.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Lost card · James Cooks"
+  description="This page isn't on the desk. Head back to see the projects."
+  notFound
+>
+  <div class="page">
+    <Header variant="case" />
+    <main id="main" class="desk" tabindex="-1">
+      <div class="card">
+        <span class="meta mono">404 · Not found</span>
+        <h1>
+          <span class="rise-mask">
+            <span class="rise" style="--i: 0">
+              Lost
+            </span>
+          </span>
+          <span class="rise-mask">
+            <span class="rise" style="--i: 1">
+              card
+            </span>
+          </span>
+        </h1>
+        <p>This one must have slid off the desk. The link might be old, or have a typo in it.</p>
+        <a class="pill" href="/#desk">
+          Find another card
+        </a>
+      </div>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: var(--page-max);
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: 32px var(--page-pad) 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .desk {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--desk);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    width: min(400px, 100%);
+    padding: 32px;
+    border: var(--border);
+    border-radius: 26px;
+    background: var(--blue);
+    color: var(--white);
+    box-shadow: 8px 8px 0 var(--ink);
+    rotate: -6deg;
+  }
+
+  .meta {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h1 {
+    font-size: clamp(72px, 20vw, 120px);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.055em;
+  }
+
+  p {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 20px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .pill:focus-visible {
+    outline-color: var(--white);
+  }
+
+  @media (hover: hover) {
+    .pill:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+  }
+
+  @media (max-width: 759px) {
+    .page {
+      padding-top: 20px;
+    }
+
+    .desk {
+      padding: 32px 22px;
+    }
+
+    .card {
+      padding: 22px;
+      rotate: -4deg;
+    }
+  }
+</style>

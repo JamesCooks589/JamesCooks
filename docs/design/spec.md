@@ -13,7 +13,8 @@ This is the spec for the approved design ("D · Sticker desk, editorial colours"
 | `/` | `home.dc.html` | Hero, desk, drawer, about, footer |
 | `/work/[slug]` | `case-study.dc.html` | One per project file, generated from content |
 | `/cv` | none | CV page plus a PDF download, both generated from `src/data/cv.ts` (§5a) |
-| `/404` | none yet | Optional: a lone tilted sticker saying "Lost card" |
+| `/404` | none | A lone tilted blue sticker on an empty desk: "Lost card" |
+| `/sitemap.xml`, `/og/*.png` | none | Generated at build: the sitemap, and a 1200 × 630 link preview image per page (`src/lib/og.tsx`) |
 
 ---
 
@@ -81,7 +82,7 @@ Adding a project means adding one file. Nothing else should need editing.
 ### Badge (`Badge`)
 - A blue circle with a 2 px ink border and a hard shadow. White `jc.` in the centre.
 - A ring of DM Mono uppercase text (an SVG `textPath`) reading "Building stuff since 2018 · jc ·" (`badgeRing` in `src/data/site.ts`), rotating once every 8 s.
-- Used in the hero, in the first-visit loader (112 px, top-right), as the favicon (a static version) and on the social preview image.
+- Used in the hero, in the first-visit loader (112 px, top-right), as the favicon (static, "jc." only: the ring text is unreadable that small) and on the social preview image.
 
 ---
 

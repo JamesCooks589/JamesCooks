@@ -67,3 +67,8 @@ export function toCardProject(project: Project): CardProject {
     collaborators: d.collaborators,
   };
 }
+
+/** "[Space project]" → "Space project": unfilled titles read cleanly in tabs and link previews. */
+export function plainTitle(title: string): string {
+  return title.replace(/[[\]]/g, "");
+}
