@@ -224,5 +224,5 @@ All timings come from the mockups. Every animation is replaced by a static state
 
 ## 10. Open items (James to fill in)
 
-- Project Neo's stack, and the space project's name and pitch.
+- The space project's name and pitch.
 - Real names, roles and links for collaborators. The `[Friend A]` entries are placeholders.
