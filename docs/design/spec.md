@@ -129,7 +129,7 @@ deskHeight = Math.max(1, Math.ceil(order.length / COLS)) * ROW + 60;
 - Opening and closing animates height with Motion; for reduced motion it changes instantly.
 
 ### About
-- Two columns. On the left, the h2 "Hey, this is where my side projects live." On the right, a 21 px paragraph ending with "Next, I'm after a full-stack role building AI and data products." Keep the tone casual; don't lean on the day-job NDA.
+- Two columns. On the left, the h2 "Hey, this is where my side projects live." over a 21 px paragraph. On the right, a tilted photo sticker of James (`src/assets/james.jpg`): white edge, ink outline, hard blue shadow, straightens on hover. Stacked on mobile. Keep the tone casual.
 
 ### Footer
 - A blue panel (`--radius-panel`, as in the mockup) with 40 px padding. "Got a weird idea?" in 72 px, white. On the right, links in mono: email, GitHub, LinkedIn, CV (`/cv`). Contact details live in `src/data/site.ts`.

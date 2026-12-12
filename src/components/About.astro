@@ -1,22 +1,42 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/james.jpg";
 ---
 
 <section id="about" class="about" aria-labelledby="about-title">
-  <h2 id="about-title">Hey, this is where my side projects live.</h2>
-  <p>
-    I like projects that are a bit ridiculous on the surface and properly engineered underneath: a
-    charades model trained in the browser, a Discord bot with real uptime, a Twitch app with a full
-    CI/CD pipeline. Next, I'm after a full-stack role building AI and data products.
-  </p>
+  <div class="text">
+    <h2 id="about-title">Hey, this is where my side projects live.</h2>
+    <p>
+      I like projects that are a bit ridiculous on the surface and properly engineered underneath: a
+      charades model trained in the browser, a Discord bot with real uptime, a Twitch app with a
+      full CI/CD pipeline.
+    </p>
+  </div>
+  <div class="photo">
+    <Image
+      src={portrait}
+      alt="James smiling in a black graduation cap and gown with a turquoise and grey sash"
+      widths={[320, 480, 640, 960]}
+      sizes="(max-width: 759px) 260px, 320px"
+    />
+  </div>
 </section>
 
 <style>
   .about {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    margin-block: 16px;
     scroll-margin-top: 24px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 640px;
   }
 
   h2 {
@@ -31,14 +51,48 @@
     line-height: 1.5;
   }
 
+  /* A die-cut photo sticker: white edge, ink outline, hard shadow. */
+  .photo {
+    justify-self: center;
+    width: min(320px, 100%);
+    padding: 10px;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    background: var(--white);
+    box-shadow: 8px 8px 0 var(--blue);
+    rotate: 3deg;
+    transition: rotate 250ms var(--ease-out);
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .photo:hover {
+      rotate: 0deg;
+    }
+  }
+
   @media (max-width: 759px) {
     .about {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .text {
       gap: 16px;
     }
 
     p {
       font-size: 19px;
+    }
+
+    .photo {
+      width: 260px;
     }
   }
 </style>
