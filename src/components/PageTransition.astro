@@ -79,9 +79,12 @@ const { projectCount } = Astro.props;
   document.addEventListener("astro:before-preparation", (event) => {
     if (reduce()) return;
     const count = panel()?.dataset.count ?? "";
-    const label = event.to.pathname.startsWith("/work/")
+    const { pathname } = event.to;
+    const label = pathname.startsWith("/work/")
       ? "Opening the build log"
-      : `Loading ${count} projects`;
+      : /^\/cv\/?$/.test(pathname)
+        ? "Opening the CV"
+        : `Loading ${count} projects`;
     const load = event.loader;
     event.loader = async () => {
       await Promise.all([cover(label), load()]);

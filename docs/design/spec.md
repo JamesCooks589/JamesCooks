@@ -12,6 +12,7 @@ This is the spec for the approved design ("D · Sticker desk, editorial colours"
 |---|---|---|
 | `/` | `home.dc.html` | Hero, desk, drawer, about, footer |
 | `/work/[slug]` | `case-study.dc.html` | One per project file, generated from content |
+| `/cv` | none | CV page plus a PDF download, both generated from `src/data/cv.ts` (§5a) |
 | `/404` | none yet | Optional: a lone tilted sticker saying "Lost card" |
 
 ---
@@ -131,7 +132,7 @@ deskHeight = Math.max(1, Math.ceil(order.length / COLS)) * ROW + 60;
 - Two columns. On the left, the h2 "Hey, this is where my side projects live." On the right, a 21 px paragraph ending with "Next, I'm after a full-stack role building AI and data products." Keep the tone casual; don't lean on the day-job NDA.
 
 ### Footer
-- A blue panel (`--radius-panel`, as in the mockup) with 40 px padding. "Got a weird idea?" in 72 px, white. On the right, links in mono: email, GitHub, LinkedIn, CV (the CV link appears once the `/cv` page exists). Contact details live in `src/data/site.ts`.
+- A blue panel (`--radius-panel`, as in the mockup) with 40 px padding. "Got a weird idea?" in 72 px, white. On the right, links in mono: email, GitHub, LinkedIn, CV (`/cv`). Contact details live in `src/data/site.ts`.
 
 ---
 
@@ -148,6 +149,15 @@ Top to bottom, with `--section-gap` between sections:
 5. **Built with:** the h2 "Built with" and an "N collaborators" label in mono, then a 4-column grid of collaborator cards (see §6). Leave it out if the project has none.
 6. **What I learned / What's next:** two panels, one white and one ink.
 7. **Next project band:** full-bleed blue. "Next on the desk · 03" in mono, then the next project's title at 120 px with →, and its pitch on the right. It links to the next project by `order`, wrapping around at the end.
+
+---
+
+## 5a. CV (`/cv`)
+
+- All content lives in `src/data/cv.ts`. The page and `/james-cooks-cv.pdf` are both built from it, so they always match.
+- The page uses the case-study style: case-study header, chips, big title, a tilted ink "at a glance" sticker, then heading-left sections.
+- The PDF (`src/lib/cv-pdf.tsx`, rendered at build time) is plainer on purpose: A4, one column, standard headings and selectable text, so recruiter systems can read it.
+- It's public: no phone number, no visa or relocation details, and some clients are deliberately unnamed.
 
 ---
 
@@ -212,6 +222,5 @@ All timings come from the mockups. Every animation is replaced by a static state
 
 ## 10. Open items (James to fill in)
 
-- The CV page (`/cv`) and its PDF, planned after milestone 4.
 - Project Neo's stack, the space project's name and pitch, and MimeMind's results, lessons and links.
 - Real names, roles and links for collaborators. The `[Friend A]` entries are placeholders.

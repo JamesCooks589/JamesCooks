@@ -1,0 +1,76 @@
+---
+// One job, project or degree on the CV page.
+import type { Entry } from "../../data/cv";
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+---
+
+<article>
+  <header>
+    <h3>{entry.title}</h3>
+    {entry.dates && <span class="dates mono">{entry.dates}</span>}
+  </header>
+  <p class="org">{entry.org}</p>
+  {entry.points.length > 1 ? (
+    <ul>
+      {entry.points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+  ) : (
+    <p class="text">{entry.points[0]}</p>
+  )}
+</article>
+
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  h3 {
+    font-size: 28px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .dates {
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  .org {
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    padding-left: 1.2em;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  li::marker {
+    color: var(--blue);
+  }
+
+  .text {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+</style>
