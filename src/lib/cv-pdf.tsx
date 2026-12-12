@@ -42,8 +42,8 @@ const s = StyleSheet.create({
     paddingVertical: 26,
     paddingHorizontal: 40,
     fontFamily: "Bricolage",
-    fontSize: 8.5,
-    lineHeight: 1.22,
+    fontSize: 9,
+    lineHeight: 1.3,
     color: INK,
   },
   name: { fontSize: 27, fontWeight: 800, lineHeight: 1.1 },
@@ -136,12 +136,6 @@ function CvDocument() {
 
         <Section title="Experience">
           {cv.experience.map((e) => (
-            <EntryBlock key={e.title} entry={e} />
-          ))}
-        </Section>
-
-        <Section title="Projects">
-          {cv.projects.map((e) => (
             <EntryBlock key={e.title} entry={e} />
           ))}
         </Section>

@@ -50,23 +50,6 @@ export const cv = {
     },
   ] satisfies Entry[],
 
-  projects: [
-    {
-      title: "Innerloopsports",
-      org: "Golf app for an American client · iOS and Android, pre-launch",
-      points: [
-        "Co-developing a mobile app with AI-based analysis of golfers' mental performance, evolved from a web prototype built at Dark Matter Studio.",
-      ],
-    },
-    {
-      title: "Interactive price calculator",
-      org: "Residential estate development · Western Cape, South Africa, contract work",
-      points: [
-        "Co-developing an interactive, dynamic price calculator for the sales website of a multimillion-dollar residential estate, to help drive sales of its homes.",
-      ],
-    },
-  ] satisfies Entry[],
-
   skills: [
     {
       label: "Languages",
@@ -116,6 +99,6 @@ export const cv = {
     },
   ] satisfies Entry[],
 
-  interests: "Golf, drumming, video games and community building.",
+  interests: "Golf, drumming and video games.",
   references: "Available on request.",
 };
