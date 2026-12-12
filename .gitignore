@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Lighthouse CI
 .lighthouseci/
+
+# Working notes: content briefs and unreviewed answers (not for the public repo)
+content-notes/
