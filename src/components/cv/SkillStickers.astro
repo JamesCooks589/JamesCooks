@@ -1,0 +1,176 @@
+---
+// The skills as a small desk: one tilted sticker per group, straightening on hover.
+import type { SkillGroup } from "../../data/cv";
+
+interface Props {
+  groups: SkillGroup[];
+}
+
+const { groups } = Astro.props;
+
+const LOOKS = [
+  { fill: "blue", tilt: -1.5 },
+  { fill: "white", tilt: 1 },
+  { fill: "ink", tilt: -1 },
+  { fill: "white", tilt: 2 },
+  { fill: "ink", tilt: -2 },
+  { fill: "blue", tilt: 1.5 },
+  { fill: "white", tilt: -1.5 },
+];
+---
+
+<dl class="desk">
+  {groups.map((group, i) => {
+    const look = LOOKS[i % LOOKS.length];
+    return (
+      <div
+        class:list={["sticker", look?.fill, { long: group.items.length > 5 }]}
+        style={`--tilt: ${look?.tilt}deg`}
+      >
+        <dt>{group.label}</dt>
+        <dd>
+          <ul>
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    );
+  })}
+</dl>
+
+<style>
+  .desk {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px 24px;
+    align-items: start;
+    padding: 40px 36px 44px;
+    border-radius: var(--radius-panel);
+    background: var(--desk);
+  }
+
+  .sticker {
+    grid-column: span 3;
+    padding: 22px;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sticker);
+    rotate: var(--tilt);
+    transition:
+      rotate 250ms var(--ease-out),
+      translate 250ms var(--ease-out);
+  }
+
+  /* Three across the top row, four across the second. */
+  .sticker:nth-child(1) {
+    grid-column: span 5;
+  }
+
+  .sticker:nth-child(2) {
+    grid-column: span 4;
+  }
+
+  .white {
+    background: var(--white);
+  }
+
+  .ink {
+    background: var(--ink);
+    color: var(--white);
+    box-shadow: 6px 6px 0 var(--blue);
+  }
+
+  .blue {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  dt {
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .white dt {
+    color: var(--blue);
+  }
+
+  .ink dt {
+    color: var(--blue-on-ink);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+    font-size: 23px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .long ul {
+    columns: 2;
+    column-gap: 16px;
+  }
+
+  li {
+    padding-block: 4px;
+    break-inside: avoid;
+  }
+
+  @media (hover: hover) {
+    .sticker:hover {
+      rotate: 0deg;
+      translate: 0 -4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sticker {
+      transition: none;
+    }
+
+    .sticker:hover {
+      rotate: var(--tilt);
+      translate: none;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .sticker,
+    .sticker:nth-child(1),
+    .sticker:nth-child(2) {
+      grid-column: span 6;
+    }
+
+    .sticker:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .desk {
+      gap: 22px;
+      padding: 24px 18px 28px;
+    }
+
+    .sticker,
+    .sticker:nth-child(1),
+    .sticker:nth-child(2) {
+      grid-column: 1 / -1;
+      padding: 18px;
+    }
+
+    dt {
+      margin-bottom: 10px;
+    }
+
+    ul {
+      font-size: 21px;
+    }
+  }
+</style>

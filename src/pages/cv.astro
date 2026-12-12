@@ -1,5 +1,6 @@
 ---
 import CvEntry from "../components/cv/CvEntry.astro";
+import SkillStickers from "../components/cv/SkillStickers.astro";
 import Header from "../components/Header.astro";
 import { CV_PDF, cv } from "../data/cv";
 import { site } from "../data/site";
@@ -87,22 +88,9 @@ const studied = cv.education[0];
         </div>
       </section>
 
-      <section class="split" aria-labelledby="skills">
+      <section class="stack" aria-labelledby="skills">
         <h2 id="skills">Skills</h2>
-        <dl class="skills">
-          {cv.skills.map((group) => (
-            <div>
-              <dt>{group.label}</dt>
-              <dd>
-                <ul>
-                  {group.items.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <SkillStickers groups={cv.skills} />
       </section>
 
       <section class="split" aria-labelledby="education">
@@ -244,16 +232,12 @@ const studied = cv.education[0];
     rotate: 4deg;
   }
 
-  .glance dt,
-  .skills dt {
+  .glance dt {
+    margin-bottom: 4px;
     font-family: var(--font-mono);
     font-size: var(--label-size);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-  }
-
-  .glance dt {
-    margin-bottom: 4px;
     color: var(--blue-on-ink);
   }
 
@@ -287,6 +271,14 @@ const studied = cv.education[0];
     border-top: var(--border);
   }
 
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 24px;
+    border-top: var(--border);
+  }
+
   .lead {
     font-size: var(--body-size);
     line-height: 1.55;
@@ -296,34 +288,6 @@ const studied = cv.education[0];
     display: flex;
     flex-direction: column;
     gap: 40px;
-  }
-
-  .skills {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
-
-  .skills dt {
-    margin-bottom: 8px;
-    color: var(--ink-muted);
-  }
-
-  .skills ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-  }
-
-  .skills li {
-    padding: 6px 14px;
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius-pill);
-    background: var(--white);
-    font-size: 16px;
-    font-weight: 600;
   }
 
   .panels {

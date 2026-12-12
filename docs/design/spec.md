@@ -155,7 +155,7 @@ Top to bottom, with `--section-gap` between sections:
 ## 5a. CV (`/cv`)
 
 - All content lives in `src/data/cv.ts`. The page and `/james-cooks-cv.pdf` are both built from it, so they always match.
-- The page uses the case-study style: case-study header, chips, big title, a tilted ink "at a glance" sticker, then heading-left sections.
+- The page uses the case-study style: case-study header, chips, big title, a tilted ink "at a glance" sticker, then heading-left sections. Skills are the exception: a full-width `--desk` surface with one tilted sticker per group (`SkillStickers`).
 - The PDF (`src/lib/cv-pdf.tsx`, rendered at build time) is plainer on purpose: A4, one column, standard headings and selectable text, so recruiter systems can read it.
 - It's public: no phone number, no visa or relocation details, and some clients are deliberately unnamed.
 
