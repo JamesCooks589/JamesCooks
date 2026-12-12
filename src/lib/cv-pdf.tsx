@@ -110,7 +110,7 @@ function CvDocument() {
         <Text style={s.name}>{site.name}</Text>
         <Text style={s.role}>{cv.role}</Text>
         <Text style={s.contact}>
-          {cv.location} · {cv.languages}
+          {cv.location} · {cv.languages.join(", ")}
         </Text>
         <Text style={s.contact}>
           <Link src={`mailto:${site.email}`} style={s.link}>

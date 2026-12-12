@@ -20,7 +20,8 @@ export const CV_PDF = "/james-cooks-cv.pdf";
 export const cv = {
   role: "Full-stack software developer",
   location: "Pretoria, South Africa",
-  languages: "Native English speaker",
+  // English first: it is the one international employers look for.
+  languages: ["English (native level)", "Afrikaans (mother tongue)"],
 
   summary: `Full-stack developer with 3+ years of professional experience, programming since ${site.codingSince} and currently leading custom-code development at a software studio. I own client work from the first conversation through architecture, implementation and deployment, for clients in Europe, Australia, the US and the Middle East. I've built AI-enabled features into several products, including OpenAI-based email classification. Strongest in data models, APIs, dashboards and large-scale system migrations. Looking for a full-stack role building AI and data products.`,
 

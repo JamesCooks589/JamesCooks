@@ -65,8 +65,9 @@ const studied = cv.education[0];
               <dd class="sub">{studied?.org}</dd>
             </div>
             <div>
-              <dt>Language</dt>
-              <dd>{cv.languages}</dd>
+              <dt>Languages</dt>
+              <dd>{cv.languages[0]}</dd>
+              <dd class="sub">{cv.languages.slice(1).join(", ")}</dd>
             </div>
           </dl>
         </div>
