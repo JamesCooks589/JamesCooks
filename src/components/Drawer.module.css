@@ -129,6 +129,17 @@
   }
 }
 
+/* Six columns squash the names below this width, so show number, name and type only. */
+@media (max-width: 1079px) {
+  .row {
+    grid-template-columns: 56px minmax(0, 1fr) 100px;
+  }
+
+  .wideOnly {
+    display: none;
+  }
+}
+
 @media (max-width: 759px) {
   .toggle {
     min-height: 72px;
@@ -148,8 +159,18 @@
   .name {
     font-size: 20px;
   }
+}
 
-  .wideOnly {
-    display: none;
+@media (max-width: 399px) {
+  .row {
+    grid-template-columns: 24px minmax(0, 1fr) 90px;
+    gap: 8px;
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .name {
+    font-size: 17px;
   }
 }

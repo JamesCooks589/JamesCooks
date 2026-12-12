@@ -1,5 +1,5 @@
 ---
-title: Bluebell
+title: Bluebell Aesthetics
 order: 4
 category: Web
 status: wip
