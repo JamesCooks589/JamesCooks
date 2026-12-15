@@ -58,4 +58,4 @@ In its first full test it found a position for every target on the schedule. The
 
 ## What's next
 
-I'd like to show what's above you right now, and what Hubble is looking at, the way it already does for Webb.
+First, what Hubble is looking at, and what's above you right now. Then close-up models of the space station, Hubble and Starlinks. After that, the big one: zooming out to the rest of the solar system, starting with Mars.
