@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/work/space-project", "destination": "/work/apogee", "permanent": true }
+  ]
+}

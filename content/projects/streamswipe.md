@@ -1,6 +1,6 @@
 ---
 title: StreamSwipe
-order: 5
+order: 6
 category: Web
 status: idea
 featured: true

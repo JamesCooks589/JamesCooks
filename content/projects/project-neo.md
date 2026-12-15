@@ -1,6 +1,6 @@
 ---
 title: Project Neo
-order: 1
+order: 2
 category: Tools
 status: wip
 featured: true

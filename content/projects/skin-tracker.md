@@ -1,6 +1,6 @@
 ---
 title: Skin Tracker
-order: 3
+order: 4
 category: Bots
 status: live
 featured: true

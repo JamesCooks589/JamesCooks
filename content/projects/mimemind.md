@@ -1,7 +1,7 @@
 ---
 title: MimeMind
 accent: Mind
-order: 2
+order: 3
 category: ML
 status: wip
 featured: true
